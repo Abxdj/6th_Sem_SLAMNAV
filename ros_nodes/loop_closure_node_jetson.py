@@ -112,7 +112,13 @@ def keyframe_callback(msg):
         rospy.logwarn(f"KF {kf_id} | NO_FRAME for stamp {kf_t:.6f} (buffer miss #{counts['no_frame']})")
         return
 
+    if cuda:
+        torch.cuda.synchronize()
+    t_desc0 = time.perf_counter()
     desc = extract_descriptor(img)
+    if cuda:
+        torch.cuda.synchronize()
+    rospy.loginfo(f"[DESC-T] kf={kf_id} ms={(time.perf_counter() - t_desc0) * 1e3:.3f}")
     best_score, best_id, best_t = -1.0, -1, 0.0
     if db_mat is not None and MODE in ('xmap', 'both'):
         xmap_propose(kf_id, kf_t, kf_map, desc)
