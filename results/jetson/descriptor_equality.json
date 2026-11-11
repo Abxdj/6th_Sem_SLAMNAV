@@ -1,0 +1,98 @@
+{
+ "n_laptop": 20,
+ "n_jetson": 20,
+ "n_compared": 20,
+ "min_cosine": 0.9999998211860657,
+ "threshold": 0.999,
+ "passed": true,
+ "per_kf": [
+  {
+   "kf": 0,
+   "cosine": 0.9999998807907104
+  },
+  {
+   "kf": 1,
+   "cosine": 0.9999999403953552
+  },
+  {
+   "kf": 2,
+   "cosine": 1.0000001192092896
+  },
+  {
+   "kf": 3,
+   "cosine": 0.9999999403953552
+  },
+  {
+   "kf": 4,
+   "cosine": 0.9999999403953552
+  },
+  {
+   "kf": 5,
+   "cosine": 0.9999998807907104
+  },
+  {
+   "kf": 6,
+   "cosine": 0.9999998807907104
+  },
+  {
+   "kf": 7,
+   "cosine": 0.9999998807907104
+  },
+  {
+   "kf": 8,
+   "cosine": 0.9999998807907104
+  },
+  {
+   "kf": 9,
+   "cosine": 0.9999999403953552
+  },
+  {
+   "kf": 10,
+   "cosine": 0.9999998807907104
+  },
+  {
+   "kf": 11,
+   "cosine": 1.0
+  },
+  {
+   "kf": 12,
+   "cosine": 0.9999998807907104
+  },
+  {
+   "kf": 13,
+   "cosine": 0.9999998807907104
+  },
+  {
+   "kf": 14,
+   "cosine": 1.0
+  },
+  {
+   "kf": 15,
+   "cosine": 0.9999998211860657
+  },
+  {
+   "kf": 16,
+   "cosine": 0.9999998211860657
+  },
+  {
+   "kf": 17,
+   "cosine": 0.9999999403953552
+  },
+  {
+   "kf": 18,
+   "cosine": 0.9999998807907104
+  },
+  {
+   "kf": 19,
+   "cosine": 1.0
+  }
+ ],
+ "laptop_node_md5": "781802e997edfb22b6d31bf08184ecf4",
+ "jetson_node_md5": "3b0c5144a9c4c38a34b4b548d7989433",
+ "laptop": "RTX 3060 Laptop GPU, torch 2.4.1+cu121, torchvision 0.19.1, PIL 7.0.0",
+ "jetson": "Orin Nano Super, torch 2.11.0 (jp6/cu126), torchvision 0.26.0, PIL 12.3.0",
+ "inputs": "20 evenly spaced MH_02 cam0 frames (tools/jetson/j4_prep.py), clahe_node steps on laptop OpenCV 4.4.0; byte-identical PNGs on both",
+ "method": "each machine runs its node (laptop original, Jetson timed J3+D1 copy) with _mode:=xmap _xmap_thresh:=0.8768; tools/jetson/j4_feed.py publishes mono8 + new_keyframe; descs.npz dump compared",
+ "run1_nolog_note": "an earlier Jetson run (rospy logging disabled, so no DESC-T lines) gave min cosine 0.99999982 too",
+ "desc_t_note": "DESC-T values in this check are NOT timing results: OpenCV image build running on 2 cores, clocks not locked"
+}
