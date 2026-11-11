@@ -55,6 +55,7 @@ Per arm, n = 3:
 
 Plus every run listed (tag, arm, outcome, crash, drop %, background state) and a laptop comparison labelled **different hardware, not a controlled comparison**.
 
-## Open decisions (pending owner; resolved by an amendment commit before J3/J1 use them)
-- **D1, descriptor timing.** The laptop node has no timing code, but J6/J7 need a per-KF latency from the node. Proposed: in the Jetson copy only, a timing-only addition (`torch.cuda.synchronize()` + `time.perf_counter()` around `extract_descriptor`, one log line per KF), no behaviour change, included in the committed diff.
-- **D2, harness split.** `clahe_node.py` and `monitor.py` are part of the Part E harness but not in the brief's container list. Proposed: both run in the container (`python3-psutil` added to the image for `monitor.py`).
+## Owner decisions (2026-11-11)
+- **D1, approved, timing only.** In the Jetson copy of the node, the existing preprocessing and forward pass (`extract_descriptor`) are wrapped in `time.perf_counter()`, with `torch.cuda.synchronize()` before each reading. One line per keyframe: `[DESC-T] kf=<id> ms=<x>`. No computed value, topic, threshold or control flow changes. Committed separately, with its diff. The report states that the synchronize adds a small cost the desktop node did not have. J4 runs with this timed version of the node.
+- **D2, approved.** `clahe_node.py` and `monitor.py` run in the container; `python3-psutil` is added to the image. Topic wiring mirrors Part E exactly: publisher → `/camera/rgb/image_raw` → `clahe_node` → `/camera/image_raw` → Mono **and** the descriptor node (the node takes the CLAHE image, as on the laptop). psutil in the container cannot see the host node; system-wide CPU and GPU come from tegrastats.
+- **OpenCV.** The laptop `clahe_node` ran on OpenCV **4.4.0** (`/usr/local` cv2 and the rebuilt `~/cv_bridge_ws`), not 4.2. The container runs 4.2 (focal `ros-noetic-cv-bridge`). CLAHE parameters are hardcoded and identical (`clahe_node.py` md5 `e56ab29f…`). Recorded as a platform difference; CLAHE output equality between laptop 4.4 and container 4.2 is checked byte-wise on the J4 images and reported.
