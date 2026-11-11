@@ -1,0 +1,30 @@
+diff --git a/ros_nodes/loop_closure_node.py b/ros_nodes/loop_closure_node_jetson.py
+index 4f08ad6..84400a0 100644
+--- a/ros_nodes/loop_closure_node.py
++++ b/ros_nodes/loop_closure_node_jetson.py
+@@ -23,7 +23,6 @@ import rospy
+ import numpy as np
+ from sensor_msgs.msg import Image
+ from std_msgs.msg import Int32MultiArray, Float64MultiArray
+-from cv_bridge import CvBridge
+ import torch
+ import torchvision.models as models
+ import torchvision.transforms as transforms
+@@ -48,7 +47,6 @@ transform = transforms.Compose([
+     transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+ ])
+ 
+-bridge = CvBridge()
+ buf_lock = threading.Lock()
+ frame_buf = collections.deque()      # (stamp_s, image), oldest first
+ BUF_SPAN_S = 2.0
+@@ -72,7 +70,8 @@ def extract_descriptor(frame_grey):
+ 
+ 
+ def image_callback(msg):
+-    img = bridge.imgmsg_to_cv2(msg, desired_encoding='mono8')
++    assert msg.encoding == 'mono8', f"unexpected encoding {msg.encoding}"
++    img = np.frombuffer(msg.data, np.uint8).reshape(msg.height, msg.step)[:, :msg.width]
+     t = msg.header.stamp.to_sec()
+     with buf_lock:
+         frame_buf.append((t, img))
