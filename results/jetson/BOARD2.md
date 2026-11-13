@@ -19,5 +19,12 @@ The first board was returned after `dd4a5c2`. Board 2: `arjuna@10.172.73.38` ove
 - Mono_noviewer package restored from `setup/`: `ros_mono_noviewer.cc` md5 `3dc7a081…`, `CMakeLists.txt` `24c2861a…`; diff vs `ros_mono.cc` is the one viewer-flag line.
 - Dockerfile (`d4298705…`) and `build_orbslam.sh` (`41b9b74d…`) restored unchanged.
 
-## Blocked
-- **Docker:** `arjuna` is not in the `docker` group on this board (`/var/run/docker.sock` is `root:docker 660`). Needs `sudo usermod -aG docker arjuna` (Anish/admin), then a new SSH session.
+## Docker access
+- Initially blocked (`arjuna` not in the `docker` group); fixed by Anish on 2026-11-13. No containers or images of others existed on this board.
+
+## J1 (done 2026-11-13 13:20)
+- Display checked before starting the container: one X socket `/tmp/.X11-unix/X1`, `who` shows arjuna's desktop session on `:1` → container gets the X mount and `DISPLAY=:1`. `xhost +local:` deferred to the J6 viewer smoke run (it lasts only for the desktop session).
+- Image `slamnav-noetic` `083ce25a6c1e` (4.38 GB) built from `setup/Dockerfile` (md5 `d4298705…`, unchanged) with `--network=host`; log `~/slamnav/docker/build_opencv.log`, no errors.
+- Container `slamnav`: `--net=host -v ~/slamnav:/work -v /tmp/.X11-unix:/tmp/.X11-unix -e DISPLAY=:1 -e ROS_IP=127.0.0.1 -e ROS_MASTER_URI=http://127.0.0.1:11311`.
+- Checks (same as board 1): Python cv2 4.4.0 (`/usr/local`), `cv_bridge` from `/opt/cv_bridge_ws`, `libcv_bridge.so` links only 4.4 libs; build info: NEON FP16, GTK+ 3.24.20, TBB 2020.1, Eigen 3.3.7, Lapack NO, carotene HAL; Pangolin, tmux present.
+- roscore in container tmux session `core`. Round trip (`setup/roundtrip.sh`): host venv rospy publishes `std_msgs/String` and `sensor_msgs/Image` (mono8); container `rostopic echo` receives both.
