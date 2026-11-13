@@ -28,3 +28,25 @@ The first board was returned after `dd4a5c2`. Board 2: `arjuna@10.172.73.38` ove
 - Container `slamnav`: `--net=host -v ~/slamnav:/work -v /tmp/.X11-unix:/tmp/.X11-unix -e DISPLAY=:1 -e ROS_IP=127.0.0.1 -e ROS_MASTER_URI=http://127.0.0.1:11311`.
 - Checks (same as board 1): Python cv2 4.4.0 (`/usr/local`), `cv_bridge` from `/opt/cv_bridge_ws`, `libcv_bridge.so` links only 4.4 libs; build info: NEON FP16, GTK+ 3.24.20, TBB 2020.1, Eigen 3.3.7, Lapack NO, carotene HAL; Pangolin, tmux present.
 - roscore in container tmux session `core`. Round trip (`setup/roundtrip.sh`): host venv rospy publishes `std_msgs/String` and `sensor_msgs/Image` (mono8); container `rostopic echo` receives both.
+
+## J2 (done 2026-11-13 13:41)
+Built in the container from `setup/build_orbslam.sh` (`-j2`). Three build-environment fixes were needed at the ROS step (board 1 never reached it); none touches the patched tree (`git diff 4452a3c` md5 still **`fa344910…`**) or the `.cc` sources:
+1. **`ros-noetic-tf` added to the image** (new last apt layer; Dockerfile md5 now `4b7ffaf1…`). The ROS example `manifest.xml` (and Mono_noviewer's) depends on `tf`; ros-base lacks it. Version 1.13.4-1focal.20250520, same release as the laptop. `ros_mono.cc` does not use tf.
+2. **Sophus headers installed to `/usr/local/include/sophus`** (`make install` in `Thirdparty/Sophus/build`, added to `build_orbslam.sh`, md5 now `e06ab3cd…`). As on the laptop, whose `/usr/local/include/sophus` is byte-identical to `Thirdparty/Sophus/sophus` (`diff -rq` empty). The ROS example CMakeLists has no `Thirdparty/Sophus` include dir; `ImuTypes.h` needs `sophus/se3.hpp`. Lives in the container: re-run on container recreation.
+3. **Mono_noviewer include path:** its `CMakeLists.txt` (md5 now `c47e7d89…`) also lists `/work/ORB_SLAM3/Examples_old/ROS/ORB_SLAM3`, so the unchanged `#include "../../../include/System.h"` resolves as in the original package (which gets it via `${PROJECT_SOURCE_DIR}`). `ros_mono_noviewer.cc` still differs from `ros_mono.cc` by the one viewer-flag line.
+
+| file | mtime | md5 |
+|---|---|---|
+| sources (`src/*.cc`, `ros_mono.cc`, `ros_mono_noviewer.cc`) | 12:44:17–12:44:19 | — |
+| `Thirdparty/DBoW2/lib/libDBoW2.so` | 13:16:30 | |
+| `Thirdparty/g2o/lib/libg2o.so` | 13:23:40 | |
+| `lib/libORB_SLAM3.so` | 13:31:37 | `3ce7df6e1a107619f91fe4f833404d0a` |
+| `Examples_old/ROS/ORB_SLAM3/Mono` | 13:39:22 | `99b2519be55759724f7065825db5dfb0` |
+| `mono_noviewer/ORB_SLAM3_noviewer/Mono_noviewer` | 13:40:51 | `0cc38164c5b60e933ea89f424bfed531` |
+
+All binaries are newer than all sources (no stale binary).
+- **Flags:** `-march=native` accepted by GCC 9.4 on aarch64 for every target; no flag changes.
+- **Warnings** (1643, first full build `logs/orbslam_build_notf.log`): all known cosmetic kinds — Eigen `AlignedBit` deprecated (942), `-Wreorder` incl. KannalaBrandt8, `-Wsign-compare` incl. ImuTypes, unused `t_track`/`t_resize`/`t_rect`. No others.
+- **Links** (ROS env sourced): Mono and Mono_noviewer link only OpenCV **4.4** libs (calib3d, core, features2d, flann, highgui, imgcodecs, imgproc), `/opt/cv_bridge_ws` cv_bridge (4.4), `/usr/local` Pangolin, `/work/ORB_SLAM3/lib/libORB_SLAM3.so`; 0 "not found". (Without ROS sourced, `libORB_SLAM3.so` shows ROS libs as not found: the patch links ROS into the core library, as on the laptop.)
+- **EuRoC.yaml** md5 `f4d516b5…` = laptop = Part E `yaml_md5`.
+- **Startup check** (`logs/j2_start_check.log`): Mono_noviewer with ORBvoc.txt + EuRoC.yaml loads settings and vocabulary, starts the KF-id publisher, and on SIGINT saves both trajectories and prints `[PROP-FINAL]` / `[FINAL STATS]` (all 0, no input). No segfault.

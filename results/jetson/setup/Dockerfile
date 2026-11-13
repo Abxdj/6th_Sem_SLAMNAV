@@ -33,6 +33,8 @@ RUN git clone --depth 1 --branch 4.4.0 https://github.com/opencv/opencv.git /opt
 RUN mkdir -p /opt/cv_bridge_ws/src && cd /opt/cv_bridge_ws/src \
     && git clone -q -b noetic https://github.com/ros-perception/vision_opencv.git && cd vision_opencv && git checkout -q cfabf72 \
     && cd /opt/cv_bridge_ws && /bin/bash -c "source /opt/ros/noetic/setup.bash && catkin_make -j2 -DCMAKE_BUILD_TYPE=Release -DOpenCV_DIR=/usr/local/lib/cmake/opencv4 --pkg cv_bridge"
+# ROS example manifest.xml (Mono, Mono_noviewer) depends on tf; ros-base lacks it (laptop: ros-noetic-tf 1.13.4-1focal.20250520)
+RUN apt-get update && apt-get install -y --no-install-recommends ros-noetic-tf && rm -rf /var/lib/apt/lists/*
 ENV ROS_IP=127.0.0.1 ROS_MASTER_URI=http://127.0.0.1:11311
 RUN echo 'source /opt/ros/noetic/setup.bash; source /opt/cv_bridge_ws/devel/setup.bash' >> /root/.bashrc
 WORKDIR /work

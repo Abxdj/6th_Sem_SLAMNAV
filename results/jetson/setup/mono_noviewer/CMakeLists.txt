@@ -37,6 +37,7 @@ find_package(Pangolin REQUIRED)
 
 include_directories(
 ${PROJECT_SOURCE_DIR}
+/work/ORB_SLAM3/Examples_old/ROS/ORB_SLAM3   # so the unchanged #include "../../../include/System.h" resolves as in the original package
 /work/ORB_SLAM3/
 /work/ORB_SLAM3/include
 /work/ORB_SLAM3/include/CameraModels

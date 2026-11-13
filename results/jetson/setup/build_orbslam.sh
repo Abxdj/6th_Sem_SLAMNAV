@@ -6,6 +6,9 @@ for d in Thirdparty/DBoW2 Thirdparty/g2o Thirdparty/Sophus; do
   echo "=== $d"; mkdir -p $O/$d/build; cd $O/$d/build
   cmake .. -DCMAKE_BUILD_TYPE=Release; make -j2
 done
+# Sophus headers into /usr/local/include/sophus, as on the laptop (identical to Thirdparty/Sophus/sophus); the ROS example
+# CMakeLists has no Thirdparty/Sophus include dir and finds sophus/se3.hpp there
+make -C $O/Thirdparty/Sophus/build install
 echo "=== vocabulary"; cd $O/Vocabulary; [ -f ORBvoc.txt ] || tar -xf ORBvoc.txt.tar.gz
 echo "=== ORB_SLAM3"; mkdir -p $O/build; cd $O/build
 cmake .. -DCMAKE_BUILD_TYPE=Release; make -j2

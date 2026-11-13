@@ -1,4 +1,6 @@
-# BUILD_NOTES: Jetson build and deviations (IN PROGRESS; J2 build running at time of writing, 2026-11-11 13:35 IST)
+# BUILD_NOTES: Jetson build and deviations
+
+**Board 2 (from 2026-11-13): see `BOARD2.md` for its J1/J2 record, the three build-environment fixes (ros-noetic-tf, Sophus header install, Mono_noviewer include path), mtimes and md5s.** Sections below were written on board 1 and still describe the setup.
 
 Setup files are copied into `results/jetson/setup/` (originals live outside the repo in `~/slamnav/`).
 
@@ -25,9 +27,9 @@ Setup files are copied into `results/jetson/setup/` (originals live outside the 
 ## ORB-SLAM3 (J2)
 - Upstream `4452a3c` + `orb_slam3_patches/proposal_v2.patch`; `git diff 4452a3c` md5 **`fa344910684d6125bf7c3366541f09ae`** = laptop `~/ORB_SLAM3` @ `9aad4f8`. `ros_mono.cc` resize removal included (0 `resize` calls, as laptop).
 - Build script `setup/build_orbslam.sh` (md5 `41b9b74d…`): upstream `build.sh` order, but **`-j2`** everywhere (upstream uses unbounded `make -j`). ROS example: only target `Mono` built.
-- **`-march=native`:** accepted by GCC 9.4 on aarch64 (DBoW2/g2o/Sophus built with it); no flag change so far. _Main library and Mono: pending build completion._
+- **`-march=native`:** accepted by GCC 9.4 on aarch64 for every target (board 2 full build); no flag change.
 - First build attempt (OpenCV 4.2) failed at `find_package(OpenCV 4.4)`; after Option A, all build outputs were wiped as container root (`setup/rebuild_clean.sh`) and rebuilt.
-- _Pending: lib/Mono mtimes, warnings review._
+- Board 2: built, mtimes/md5s/warnings in `BOARD2.md` (J2).
 
 ## Mono_noviewer (owner decision: J7 timing runs use viewer off) — DEVIATION from laptop setup
 - Separate rosbuild package `~/slamnav/mono_noviewer/ORB_SLAM3_noviewer/` (copied to `setup/mono_noviewer/`); the patched tree is untouched.
