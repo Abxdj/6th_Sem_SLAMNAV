@@ -50,3 +50,17 @@ All binaries are newer than all sources (no stale binary).
 - **Links** (ROS env sourced): Mono and Mono_noviewer link only OpenCV **4.4** libs (calib3d, core, features2d, flann, highgui, imgcodecs, imgproc), `/opt/cv_bridge_ws` cv_bridge (4.4), `/usr/local` Pangolin, `/work/ORB_SLAM3/lib/libORB_SLAM3.so`; 0 "not found". (Without ROS sourced, `libORB_SLAM3.so` shows ROS libs as not found: the patch links ROS into the core library, as on the laptop.)
 - **EuRoC.yaml** md5 `f4d516b5…` = laptop = Part E `yaml_md5`.
 - **Startup check** (`logs/j2_start_check.log`): Mono_noviewer with ORBvoc.txt + EuRoC.yaml loads settings and vocabulary, starts the KF-id publisher, and on SIGINT saves both trajectories and prints `[PROP-FINAL]` / `[FINAL STATS]` (all 0, no input). No segfault.
+
+## J4 (done 2026-11-13 13:50): descriptor equality PASS, plus the CLAHE extension
+Inputs: the 20 committed J4 frames (`j4_frames.json`; regenerated with the committed `j4_prep.py`, frame list identical). Laptop node `781802e9` on the laptop RTX 3060 (CUDA); Jetson timed node `3b0c5144` (J3+D1) on board 2's Orin GPU; both `_mode:=xmap _xmap_thresh:=0.8768`; fed by the committed `j4_feed.py`; compared with the committed `j4_compare.py`. Files: `board2_j4/`.
+
+| comparison | what it isolates | min cosine | median | pass (≥ 0.999, 20/20) |
+|---|---|---|---|---|
+| **A** laptop node + laptop-CLAHE vs Jetson node + laptop-CLAHE | hardware/software stack (the J4 gate) | **0.999999821** | 0.999999881 | **PASS** |
+| **B** Jetson node + laptop-CLAHE vs Jetson node + Jetson-CLAHE | the ±1 px CLAHE (NEON vs x86 SIMD) difference | **0.999999642** | 0.999999881 | **PASS** |
+| **C** laptop node + laptop-CLAHE vs Jetson node + Jetson-CLAHE | end to end, as in a real run | **0.999999464** | 0.999999821 | **PASS** |
+
+- Laptop-CLAHE PNGs were byte-identical on both machines (md5 per file). Jetson-CLAHE made in the container (`clahe_equal.py`, OpenCV 4.4.0 aarch64).
+- CLAHE pixel differences on board 2 are **identical to board 1** (same per-image counts 199…168, max abs 1): deterministic, platform-level.
+- A is the same as board 1 (min 0.99999982).
+- `[DESC-T]` (20 per run): first KF 1069 / 375 ms (CUDA warm-up), rest median 28.6 / 29.2 ms. **Not timing results:** clocks not locked, no clean-machine check; recorded only to show the timing lines work.
