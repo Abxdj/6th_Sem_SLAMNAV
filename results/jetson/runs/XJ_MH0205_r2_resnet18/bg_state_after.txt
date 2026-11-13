@@ -1,0 +1,51 @@
+date=2026-11-13T14:33:36+05:30
+uptime:  14:33:36 up  2:31,  1 user,  load average: 1.97, 1.78, 1.69
+--- docker ps -a
+slamnav slamnav-noetic Up 55 minutes
+--- ollama ps
+NAME    ID    SIZE    PROCESSOR    CONTEXT    UNTIL 
+--- free -h
+               total        used        free      shared  buff/cache   available
+Mem:           7.4Gi       2.4Gi       2.2Gi       146Mi       2.8Gi       4.6Gi
+Swap:          3.7Gi       393Mi       3.3Gi
+--- power/clocks
+NV Power Mode: MAXN_SUPER
+cpu0 cur=1728000 max=1728000
+cpu1 cur=1728000 max=1728000
+cpu2 cur=1728000 max=1728000
+cpu3 cur=1728000 max=1728000
+cpu4 cur=1728000 max=1728000
+cpu5 cur=1728000 max=1728000
+gpu cur=1020000000 max=1020000000
+emc: 3.199 GHz locked (owner-reported; not readable without root)
+fan pwm1=255 (owner: automatic control off)
+--- temps (mC)
+cpu-thermal=47000
+gpu-thermal=47812
+cv0-thermal=
+cv1-thermal=
+cv2-thermal=
+soc0-thermal=45875
+soc1-thermal=46093
+soc2-thermal=45531
+tj-thermal=47593
+--- df /
+/dev/nvme0n1p1  116G   49G   62G  44% /
+--- who
+arjuna   :1           2026-11-13 12:03 (:1)
+--- top CPU processes
+    PID USER     %CPU %MEM     ELAPSED COMMAND
+    245 root     12.0  0.1    02:30:56 systemd-journal
+    574 syslog    9.1  0.0    02:30:52 rsyslogd
+    424 root      3.9  8.5    02:30:54 brltty
+   2402 arjuna    3.7  3.5    02:30:14 gnome-shell
+   2319 arjuna    2.5  0.0    02:30:14 brltty
+    922 root      1.1  0.5    02:30:51 containerd
+   1054 root      1.1  1.0    02:30:49 dockerd
+    564 root      0.7  0.1    02:30:52 polkitd
+   2245 root      0.7  1.1    02:30:16 Xorg
+    539 avahi     0.5  0.1    02:30:52 avahi-daemon
+    597 root      0.3  0.0    02:30:52 sugov:0
+--- robot / ROS 2 / browser processes
+none
+clean=no  load=1.97

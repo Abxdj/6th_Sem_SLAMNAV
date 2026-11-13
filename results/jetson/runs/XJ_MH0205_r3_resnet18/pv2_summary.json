@@ -1,0 +1,125 @@
+{
+ "run": "XJ_MH0205_r3_resnet18",
+ "meta": {
+  "mode": "resnet18",
+  "rate": null,
+  "start": null,
+  "duration": null,
+  "yaml": "/work/ORB_SLAM3/Examples/Monocular/EuRoC.yaml",
+  "relay": null,
+  "mono_exit": "0"
+ },
+ "counts_log": {
+  "new_map": 2,
+  "merge": 1,
+  "loop_detected": 1,
+  "fail_track_local_map": 29,
+  "injected": 15,
+  "abort_near": 251,
+  "sophus_crash": 0,
+  "final_stats_printed": 1
+ },
+ "kfs_per_map": [
+  321,
+  319
+ ],
+ "kf_total": 640,
+ "mono_image_delivered": 5281,
+ "mono_image_dropped": 31,
+ "mono_drop_pct": 0.58,
+ "counts_events": {
+  "new_map": 2,
+  "merge": 1,
+  "loop_detected": 1,
+  "correction": 1,
+  "injected": 15,
+  "abort_near": 251,
+  "proposal": 0,
+  "sophus_crash": 0,
+  "lost": 31,
+  "reset_map": 0
+ },
+ "traj_kfs_final_map": 487,
+ "prop_src": "final",
+ "prop": {
+  "abort_near": 5,
+  "abort_near_dbow2": 246,
+  "accepted_loop_dbow2": 1,
+  "accepted_merge": 1,
+  "geom_pass_best": 1,
+  "n_dbow2_stage0": 246,
+  "n_dbow2_stage1": 89,
+  "n_dbow2_stage2": 783,
+  "n_dbow2_stage3": 1,
+  "n_dbow2_stage4": 2,
+  "n_detect_calls": 638,
+  "n_ext_stage0": 5,
+  "n_ext_stage2": 6,
+  "n_ext_stage3": 3,
+  "n_ext_stage4": 1,
+  "received": 15,
+  "redirect_hops": 3,
+  "redirected": 3,
+  "sim3_fail": 9,
+  "to_loop_list": 5,
+  "to_merge_list": 10,
+  "us_dbow2_stage0": 3981,
+  "us_dbow2_stage1": 273436,
+  "us_dbow2_stage2": 4114600,
+  "us_dbow2_stage3": 13919,
+  "us_dbow2_stage4": 52512,
+  "us_detect_total": 5952496,
+  "us_ext_stage0": 121,
+  "us_ext_stage2": 28585,
+  "us_ext_stage3": 33060,
+  "us_ext_stage4": 19995,
+  "queued": 0,
+  "pending_loop": 0,
+  "pending_merge": 0
+ },
+ "accepted": [
+  {
+   "list": "merge",
+   "src": "ext",
+   "ext_cand": "164",
+   "matchedKF": "164",
+   "curKF": "416",
+   "t": "1403638549.4278295"
+  },
+  {
+   "list": "loop",
+   "src": "dbow2",
+   "ext_cand": "0",
+   "matchedKF": "492",
+   "curKF": "630",
+   "t": "1403638621.8278296"
+  }
+ ],
+ "session_events": [
+  "[SESSION] ChangeDataset requested"
+ ],
+ "session_bounds": [
+  [
+   1403636858.651666,
+   1403637010.601666
+  ],
+  [
+   1403638518.077829,
+   1403638631.677829
+  ]
+ ],
+ "live_maps": [
+  {
+   "map_id": 1,
+   "kfs": 487,
+   "t0": 1403636858.65,
+   "t1": 1403638631.13,
+   "kfs_per_session": [
+    239,
+    248
+   ],
+   "ate_sim3_m": 0.1186,
+   "ate_n": 481
+  }
+ ]
+}

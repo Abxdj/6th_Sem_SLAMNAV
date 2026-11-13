@@ -1,0 +1,1022 @@
+
+ORB-SLAM3 Copyright (C) 2017-2020 Carlos Campos, Richard Elvira, Juan J. Gómez, José M.M. Montiel and Juan D. Tardós, University of Zaragoza.
+ORB-SLAM2 Copyright (C) 2014-2016 Raúl Mur-Artal, José M.M. Montiel and Juan D. Tardós, University of Zaragoza.
+This program comes with ABSOLUTELY NO WARRANTY;
+This is free software, and you are welcome to redistribute it
+under certain conditions. See LICENSE.txt.
+
+Input sensor was set to: Monocular
+Loading settings from /work/ORB_SLAM3/Examples/Monocular/EuRoC.yaml
+Camera1.k3 optional parameter does not exist...
+	-Loaded camera 1
+	-Loaded image info
+	-Loaded ORB settings
+Viewer.imageViewScale optional parameter does not exist...
+	-Loaded viewer settings
+System.LoadAtlasFromFile optional parameter does not exist...
+System.SaveAtlasToFile optional parameter does not exist...
+	-Loaded Atlas settings
+System.thFarPoints optional parameter does not exist...
+	-Loaded misc parameters
+----------------------------------
+SLAM settings: 
+	-Camera 1 parameters (Pinhole): [ 458.654 457.296 367.215 248.375 ]
+	-Camera 1 distortion parameters: [  -0.283408 0.0739591 0.00019359 1.76187e-05 ]
+	-Original image size: [ 752 , 480 ]
+	-Current image size: [ 600 , 350 ]
+	-Camera 1 parameters after resize: [  365.947 333.445 292.991 181.107 ]
+	-Sequence FPS: 20
+	-Features per image: 1000
+	-ORB scale factor: 1.2
+	-ORB number of scales: 8
+	-Initial FAST threshold: 20
+	-Min FAST threshold: 7
+
+
+Loading ORB Vocabulary. This could take a while...
+Vocabulary loaded!
+
+Initialization of Atlas from scratch 
+Creation of new map with id: 0
+Creation of new map with last KF id: 0
+Seq. Name: 
+There are 1 cameras in the atlas
+Camera 0 is pinhole
+LoopClosing: subscribed to /loop_closure/candidate_kfids
+Tracking: publishing new keyframe IDs on /orb_slam3/new_keyframe_id
+First KF:0; Map init KF:0
+New Map created with 404 points
+[DBOW] cur=11 t=1403636860.8016665 loop= merge=
+[DBOW] cur=12 t=1403636861.0016665 loop= merge=
+[DBOW] cur=13 t=1403636861.1516664 loop= merge=
+[DBOW] cur=14 t=1403636861.3016665 loop= merge=
+[DBOW] cur=15 t=1403636861.5016665 loop= merge=
+[DBOW] cur=16 t=1403636861.7016666 loop= merge=
+[DBOW] cur=17 t=1403636861.9016666 loop= merge=
+[DBOW] cur=18 t=1403636862.2016666 loop= merge=
+[DBOW] cur=19 t=1403636862.6016665 loop= merge=
+[DBOW] cur=20 t=1403636862.8016665 loop= merge=
+[DBOW] cur=21 t=1403636863.0016665 loop= merge=
+[DBOW] cur=22 t=1403636863.3016665 loop= merge=
+[DBOW] cur=23 t=1403636863.5016665 loop= merge=
+[DBOW] cur=24 t=1403636863.7016666 loop= merge=
+[DBOW] cur=25 t=1403636863.9016666 loop= merge=
+[DBOW] cur=26 t=1403636864.1016665 loop= merge=
+[DBOW] cur=27 t=1403636864.3516665 loop= merge=
+[DBOW] cur=28 t=1403636864.7016666 loop= merge=
+[DBOW] cur=29 t=1403636865.0516665 loop= merge=
+[DBOW] cur=30 t=1403636865.3016665 loop= merge=
+[DBOW] cur=31 t=1403636865.7016666 loop= merge=
+[DBOW] cur=32 t=1403636865.9516664 loop= merge=
+[DBOW] cur=33 t=1403636866.2016666 loop= merge=
+[DBOW] cur=34 t=1403636866.9016666 loop= merge=
+[DBOW] cur=35 t=1403636867.2016666 loop= merge=
+[DBOW] cur=36 t=1403636867.4516664 loop= merge=
+[DBOW] cur=37 t=1403636867.7016666 loop= merge=
+[DBOW] cur=38 t=1403636867.9516664 loop= merge=
+[DBOW] cur=39 t=1403636868.5516665 loop= merge=
+[DBOW] cur=40 t=1403636868.8516665 loop= merge=
+[DBOW] cur=41 t=1403636869.1516664 loop= merge=
+[DBOW] cur=42 t=1403636869.7516665 loop= merge=
+[DBOW] cur=43 t=1403636870.0016665 loop= merge=
+[DBOW] cur=44 t=1403636870.2516665 loop= merge=
+[DBOW] cur=45 t=1403636870.5016665 loop= merge=
+[DBOW] cur=46 t=1403636870.7516665 loop= merge=
+[DBOW] cur=47 t=1403636870.9516664 loop= merge=
+[DBOW] cur=48 t=1403636871.6516664 loop= merge=
+[DBOW] cur=49 t=1403636871.9516664 loop= merge=
+[DBOW] cur=50 t=1403636872.3016665 loop= merge=
+[DBOW] cur=51 t=1403636872.6016665 loop= merge=
+[DBOW] cur=52 t=1403636872.9516664 loop= merge=
+[DBOW] cur=53 t=1403636873.3016665 loop= merge=
+[DBOW] cur=54 t=1403636873.6016665 loop= merge=
+[DBOW] cur=55 t=1403636873.8516665 loop= merge=
+[DBOW] cur=56 t=1403636874.4516664 loop= merge=
+[DBOW] cur=57 t=1403636874.7016666 loop= merge=
+[DBOW] cur=58 t=1403636875.0516665 loop= merge=
+[DBOW] cur=59 t=1403636875.4016666 loop= merge=
+[DBOW] cur=60 t=1403636875.7516665 loop= merge=
+[DBOW] cur=61 t=1403636876.0516665 loop= merge=
+[DBOW] cur=62 t=1403636876.3516665 loop= merge=
+[DBOW] cur=63 t=1403636876.6016665 loop=1, merge=
+[ABORT-NEAR] candidate KF 1 vs current KF 63
+[DBOW] cur=64 t=1403636876.7516665 loop= merge=
+[DBOW] cur=65 t=1403636876.9016666 loop= merge=
+[DBOW] cur=66 t=1403636877.1016665 loop= merge=
+[DBOW] cur=67 t=1403636877.4016666 loop= merge=
+[DBOW] cur=68 t=1403636877.7016666 loop= merge=
+[DBOW] cur=69 t=1403636878.0016665 loop=63, merge=
+[ABORT-NEAR] candidate KF 63 vs current KF 69
+[DBOW] cur=70 t=1403636878.3016665 loop= merge=
+[DBOW] cur=71 t=1403636878.6016665 loop=22, merge=
+[ABORT-NEAR] candidate KF 22 vs current KF 71
+[DBOW] cur=72 t=1403636878.9516664 loop= merge=
+[DBOW] cur=73 t=1403636879.2016666 loop= merge=
+[DBOW] cur=74 t=1403636879.5516665 loop= merge=
+[DBOW] cur=75 t=1403636879.9016666 loop= merge=
+[DBOW] cur=76 t=1403636880.2516665 loop= merge=
+[DBOW] cur=77 t=1403636880.7016666 loop= merge=
+[DBOW] cur=78 t=1403636881.1016665 loop= merge=
+[DBOW] cur=79 t=1403636881.5016665 loop= merge=
+[DBOW] cur=80 t=1403636881.9016666 loop= merge=
+[DBOW] cur=81 t=1403636882.3516665 loop= merge=
+[DBOW] cur=82 t=1403636882.7016666 loop= merge=
+[DBOW] cur=83 t=1403636883.1016665 loop= merge=
+[DBOW] cur=84 t=1403636883.4516664 loop=63, merge=
+[ABORT-NEAR] candidate KF 63 vs current KF 84
+[DBOW] cur=85 t=1403636883.8016665 loop=72, merge=
+[ABORT-NEAR] candidate KF 72 vs current KF 85
+[DBOW] cur=86 t=1403636888.8516665 loop=72, merge=
+[ABORT-NEAR] candidate KF 72 vs current KF 86
+[DBOW] cur=87 t=1403636897.4016666 loop=65, merge=
+[ABORT-NEAR] candidate KF 65 vs current KF 87
+[DBOW] cur=88 t=1403636897.7016666 loop=63, merge=
+[ABORT-NEAR] candidate KF 63 vs current KF 88
+[DBOW] cur=89 t=1403636898.1016665 loop= merge=
+[DBOW] cur=90 t=1403636898.5016665 loop= merge=
+[DBOW] cur=91 t=1403636898.9016666 loop= merge=
+[DBOW] cur=92 t=1403636899.2516665 loop= merge=
+[DBOW] cur=93 t=1403636899.6516664 loop=69, merge=
+[ABORT-NEAR] candidate KF 69 vs current KF 93
+[DBOW] cur=94 t=1403636900.0016665 loop=55,70, merge=
+[ABORT-NEAR] candidate KF 55 vs current KF 94
+[ABORT-NEAR] candidate KF 70 vs current KF 94
+[DBOW] cur=95 t=1403636900.3516665 loop=69,63,51, merge=
+[ABORT-NEAR] candidate KF 69 vs current KF 95
+[ABORT-NEAR] candidate KF 63 vs current KF 95
+[ABORT-NEAR] candidate KF 51 vs current KF 95
+[DBOW] cur=96 t=1403636900.7516665 loop=40, merge=
+[ABORT-NEAR] candidate KF 40 vs current KF 96
+[DBOW] cur=97 t=1403636901.1516664 loop=40, merge=
+[ABORT-NEAR] candidate KF 40 vs current KF 97
+[DBOW] cur=98 t=1403636901.5016665 loop=40, merge=
+[ABORT-NEAR] candidate KF 40 vs current KF 98
+[DBOW] cur=99 t=1403636901.8516665 loop=40,56, merge=
+[ABORT-NEAR] candidate KF 40 vs current KF 99
+[ABORT-NEAR] candidate KF 56 vs current KF 99
+[DBOW] cur=100 t=1403636902.2016666 loop=40,56, merge=
+[ABORT-NEAR] candidate KF 40 vs current KF 100
+[ABORT-NEAR] candidate KF 56 vs current KF 100
+[DBOW] cur=101 t=1403636902.5016665 loop=40, merge=
+[ABORT-NEAR] candidate KF 40 vs current KF 101
+[DBOW] cur=102 t=1403636902.8016665 loop=72,60,39, merge=
+[ABORT-NEAR] candidate KF 60 vs current KF 102
+[ABORT-NEAR] candidate KF 39 vs current KF 102
+[DBOW] cur=103 t=1403636903.1516664 loop=73,39, merge=
+[ABORT-NEAR] candidate KF 73 vs current KF 103
+[ABORT-NEAR] candidate KF 39 vs current KF 103
+[DBOW] cur=104 t=1403636903.5016665 loop=73,39, merge=
+[ABORT-NEAR] candidate KF 73 vs current KF 104
+[ABORT-NEAR] candidate KF 39 vs current KF 104
+[DBOW] cur=105 t=1403636904.0016665 loop=72,42,39, merge=
+[ABORT-NEAR] candidate KF 42 vs current KF 105
+[ABORT-NEAR] candidate KF 39 vs current KF 105
+[DBOW] cur=106 t=1403636904.4016666 loop=56, merge=
+[ABORT-NEAR] candidate KF 56 vs current KF 106
+[DBOW] cur=107 t=1403636904.8016665 loop=56,42, merge=
+[ABORT-NEAR] candidate KF 42 vs current KF 107
+[DBOW] cur=108 t=1403636905.1516664 loop=56,42,39, merge=
+[ABORT-NEAR] candidate KF 42 vs current KF 108
+[ABORT-NEAR] candidate KF 39 vs current KF 108
+[DBOW] cur=109 t=1403636905.5016665 loop=56,42,59, merge=
+[ABORT-NEAR] candidate KF 42 vs current KF 109
+[ABORT-NEAR] candidate KF 59 vs current KF 109
+[DBOW] cur=110 t=1403636905.8516665 loop=56,69,42, merge=
+[ABORT-NEAR] candidate KF 69 vs current KF 110
+[ABORT-NEAR] candidate KF 42 vs current KF 110
+[DBOW] cur=111 t=1403636906.3016665 loop=56,39, merge=
+[ABORT-NEAR] candidate KF 39 vs current KF 111
+[DBOW] cur=112 t=1403636906.6516664 loop=39,56, merge=
+[ABORT-NEAR] candidate KF 39 vs current KF 112
+[ABORT-NEAR] candidate KF 56 vs current KF 112
+[DBOW] cur=113 t=1403636907.0516665 loop=39, merge=
+[ABORT-NEAR] candidate KF 39 vs current KF 113
+[DBOW] cur=114 t=1403636907.4516664 loop=56,39, merge=
+[ABORT-NEAR] candidate KF 56 vs current KF 114
+[ABORT-NEAR] candidate KF 39 vs current KF 114
+[DBOW] cur=115 t=1403636907.8516665 loop=56,76, merge=
+[ABORT-NEAR] candidate KF 56 vs current KF 115
+[ABORT-NEAR] candidate KF 76 vs current KF 115
+[DBOW] cur=116 t=1403636908.2016666 loop=43,56,39, merge=
+[ABORT-NEAR] candidate KF 43 vs current KF 116
+[ABORT-NEAR] candidate KF 56 vs current KF 116
+[ABORT-NEAR] candidate KF 39 vs current KF 116
+[DBOW] cur=117 t=1403636908.6016665 loop=43,59, merge=
+[ABORT-NEAR] candidate KF 43 vs current KF 117
+[ABORT-NEAR] candidate KF 59 vs current KF 117
+[DBOW] cur=118 t=1403636909.0016665 loop=57,56,51, merge=
+[ABORT-NEAR] candidate KF 57 vs current KF 118
+[ABORT-NEAR] candidate KF 56 vs current KF 118
+[ABORT-NEAR] candidate KF 51 vs current KF 118
+[DBOW] cur=119 t=1403636909.4016666 loop=62,39,69, merge=
+[ABORT-NEAR] candidate KF 62 vs current KF 119
+[ABORT-NEAR] candidate KF 39 vs current KF 119
+[ABORT-NEAR] candidate KF 69 vs current KF 119
+[DBOW] cur=120 t=1403636909.8016665 loop=55,56,57, merge=
+[ABORT-NEAR] candidate KF 57 vs current KF 120
+[DBOW] cur=121 t=1403636910.2016666 loop=55,74,78, merge=
+[ABORT-NEAR] candidate KF 74 vs current KF 121
+[ABORT-NEAR] candidate KF 78 vs current KF 121
+[DBOW] cur=122 t=1403636910.5516665 loop=41, merge=
+[ABORT-NEAR] candidate KF 41 vs current KF 122
+[DBOW] cur=123 t=1403636910.9516664 loop=74,45,56, merge=
+[ABORT-NEAR] candidate KF 74 vs current KF 123
+[DBOW] cur=124 t=1403636911.1516664 loop=78,45,56, merge=
+[ABORT-NEAR] candidate KF 78 vs current KF 124
+[DBOW] cur=125 t=1403636911.5016665 loop=56,41, merge=
+[ABORT-NEAR] candidate KF 41 vs current KF 125
+[DBOW] cur=126 t=1403636911.7516665 loop=45,62,53, merge=
+[ABORT-NEAR] candidate KF 53 vs current KF 126
+[DBOW] cur=127 t=1403636912.0016665 loop=41, merge=
+[ABORT-NEAR] candidate KF 41 vs current KF 127
+[DBOW] cur=128 t=1403636912.2516665 loop=74,43, merge=
+[ABORT-NEAR] candidate KF 74 vs current KF 128
+[DBOW] cur=129 t=1403636912.5016665 loop=55,41, merge=
+[ABORT-NEAR] candidate KF 41 vs current KF 129
+[DBOW] cur=130 t=1403636912.7516665 loop=53, merge=
+[ABORT-NEAR] candidate KF 53 vs current KF 130
+[DBOW] cur=131 t=1403636913.0016665 loop=55, merge=
+[DBOW] cur=132 t=1403636913.2516665 loop=55,53, merge=
+[ABORT-NEAR] candidate KF 53 vs current KF 132
+[DBOW] cur=133 t=1403636913.5016665 loop=55,53, merge=
+[ABORT-NEAR] candidate KF 53 vs current KF 133
+[DBOW] cur=134 t=1403636913.8016665 loop=55,41,53, merge=
+[ABORT-NEAR] candidate KF 41 vs current KF 134
+[ABORT-NEAR] candidate KF 53 vs current KF 134
+[DBOW] cur=135 t=1403636914.0516665 loop=65,53, merge=
+[ABORT-NEAR] candidate KF 53 vs current KF 135
+[DBOW] cur=136 t=1403636914.3516665 loop=65,53,41, merge=
+[ABORT-NEAR] candidate KF 53 vs current KF 136
+[ABORT-NEAR] candidate KF 41 vs current KF 136
+[DBOW] cur=137 t=1403636914.6516664 loop=65,52,61, merge=
+[ABORT-NEAR] candidate KF 52 vs current KF 137
+[DBOW] cur=138 t=1403636914.9516664 loop=38,76, merge=
+[ABORT-NEAR] candidate KF 38 vs current KF 138
+[ABORT-NEAR] candidate KF 76 vs current KF 138
+[DBOW] cur=139 t=1403636915.3016665 loop=86, merge=
+[ABORT-NEAR] candidate KF 86 vs current KF 139
+[DBOW] cur=140 t=1403636915.6016665 loop=38, merge=
+[ABORT-NEAR] candidate KF 38 vs current KF 140
+[DBOW] cur=141 t=1403636915.8516665 loop=70,98, merge=
+[ABORT-NEAR] candidate KF 70 vs current KF 141
+[ABORT-NEAR] candidate KF 98 vs current KF 141
+[DBOW] cur=142 t=1403636916.1516664 loop=35,2, merge=
+[ABORT-NEAR] candidate KF 35 vs current KF 142
+[ABORT-NEAR] candidate KF 2 vs current KF 142
+[DBOW] cur=143 t=1403636916.4516664 loop=76,38, merge=
+[ABORT-NEAR] candidate KF 76 vs current KF 143
+[ABORT-NEAR] candidate KF 38 vs current KF 143
+[DBOW] cur=144 t=1403636916.7516665 loop=62,73,76, merge=
+[ABORT-NEAR] candidate KF 76 vs current KF 144
+[DBOW] cur=145 t=1403636917.1516664 loop=61,52, merge=
+[ABORT-NEAR] candidate KF 52 vs current KF 145
+[DBOW] cur=146 t=1403636917.5016665 loop=76, merge=
+[ABORT-NEAR] candidate KF 76 vs current KF 146
+[DBOW] cur=147 t=1403636917.8516665 loop=57,39,73, merge=
+[ABORT-NEAR] candidate KF 57 vs current KF 147
+[ABORT-NEAR] candidate KF 39 vs current KF 147
+[DBOW] cur=148 t=1403636918.3516665 loop=73,53,60, merge=
+[ABORT-NEAR] candidate KF 53 vs current KF 148
+[ABORT-NEAR] candidate KF 60 vs current KF 148
+[DBOW] cur=149 t=1403636918.8516665 loop=73,59, merge=
+[ABORT-NEAR] candidate KF 59 vs current KF 149
+[DBOW] cur=150 t=1403636919.2516665 loop=73,79,89, merge=
+[ABORT-NEAR] candidate KF 79 vs current KF 150
+[ABORT-NEAR] candidate KF 89 vs current KF 150
+[DBOW] cur=151 t=1403636919.6516664 loop=62,60, merge=
+[ABORT-NEAR] candidate KF 60 vs current KF 151
+[DBOW] cur=152 t=1403636920.5516665 loop=73,79,43, merge=
+[ABORT-NEAR] candidate KF 79 vs current KF 152
+[DBOW] cur=153 t=1403636921.0516665 loop=60,74, merge=
+[ABORT-NEAR] candidate KF 60 vs current KF 153
+[ABORT-NEAR] candidate KF 74 vs current KF 153
+[DBOW] cur=154 t=1403636921.6516664 loop=60,79,43, merge=
+[ABORT-NEAR] candidate KF 60 vs current KF 154
+[ABORT-NEAR] candidate KF 79 vs current KF 154
+[DBOW] cur=155 t=1403636922.2016666 loop=73,60,45, merge=
+[ABORT-NEAR] candidate KF 60 vs current KF 155
+[DBOW] cur=156 t=1403636922.8516665 loop=73,78,59, merge=
+[ABORT-NEAR] candidate KF 78 vs current KF 156
+[ABORT-NEAR] candidate KF 59 vs current KF 156
+[DBOW] cur=157 t=1403636923.4516664 loop=59,43,89, merge=
+[ABORT-NEAR] candidate KF 59 vs current KF 157
+[ABORT-NEAR] candidate KF 89 vs current KF 157
+[DBOW] cur=158 t=1403636923.9016666 loop=73,43,59, merge=
+[ABORT-NEAR] candidate KF 59 vs current KF 158
+[DBOW] cur=159 t=1403636924.6016665 loop=59,89, merge=
+[ABORT-NEAR] candidate KF 59 vs current KF 159
+[ABORT-NEAR] candidate KF 89 vs current KF 159
+[DBOW] cur=160 t=1403636925.0516665 loop=60, merge=
+[ABORT-NEAR] candidate KF 60 vs current KF 160
+[DBOW] cur=161 t=1403636925.4516664 loop=70, merge=
+[ABORT-NEAR] candidate KF 70 vs current KF 161
+[DBOW] cur=162 t=1403636925.8516665 loop=70,60, merge=
+[ABORT-NEAR] candidate KF 70 vs current KF 162
+[ABORT-NEAR] candidate KF 60 vs current KF 162
+[DBOW] cur=163 t=1403636926.2516665 loop=73,38,88, merge=
+[ABORT-NEAR] candidate KF 38 vs current KF 163
+[ABORT-NEAR] candidate KF 88 vs current KF 163
+[DBOW] cur=164 t=1403636926.6516664 loop=71,72, merge=
+[DBOW] cur=165 t=1403636927.0516665 loop=72,60, merge=
+[ABORT-NEAR] candidate KF 60 vs current KF 165
+[DBOW] cur=166 t=1403636927.4516664 loop=71,64,88, merge=
+[ABORT-NEAR] candidate KF 88 vs current KF 166
+[DBOW] cur=167 t=1403636927.7016666 loop=57, merge=
+[ABORT-NEAR] candidate KF 57 vs current KF 167
+[DBOW] cur=168 t=1403636927.9516664 loop=38,87,89, merge=
+[ABORT-NEAR] candidate KF 38 vs current KF 168
+[ABORT-NEAR] candidate KF 87 vs current KF 168
+[ABORT-NEAR] candidate KF 89 vs current KF 168
+[DBOW] cur=169 t=1403636928.2516665 loop=60,74, merge=
+[ABORT-NEAR] candidate KF 60 vs current KF 169
+[ABORT-NEAR] candidate KF 74 vs current KF 169
+[DBOW] cur=170 t=1403636928.5516665 loop=57,72, merge=
+[ABORT-NEAR] candidate KF 57 vs current KF 170
+[DBOW] cur=171 t=1403636928.8516665 loop=60,72, merge=
+[ABORT-NEAR] candidate KF 60 vs current KF 171
+[DBOW] cur=172 t=1403636929.1516664 loop=57,72, merge=
+[ABORT-NEAR] candidate KF 57 vs current KF 172
+[DBOW] cur=173 t=1403636929.4516664 loop=84, merge=
+[ABORT-NEAR] candidate KF 84 vs current KF 173
+[DBOW] cur=174 t=1403636929.7516665 loop=88, merge=
+[ABORT-NEAR] candidate KF 88 vs current KF 174
+[DBOW] cur=175 t=1403636930.1016665 loop=89, merge=
+[ABORT-NEAR] candidate KF 89 vs current KF 175
+[DBOW] cur=176 t=1403636930.4516664 loop=57,47,60, merge=
+[ABORT-NEAR] candidate KF 60 vs current KF 176
+[DBOW] cur=177 t=1403636930.8016665 loop=47,89,98, merge=
+[ABORT-NEAR] candidate KF 89 vs current KF 177
+[ABORT-NEAR] candidate KF 98 vs current KF 177
+[DBOW] cur=178 t=1403636931.1516664 loop=60,84, merge=
+[ABORT-NEAR] candidate KF 60 vs current KF 178
+[ABORT-NEAR] candidate KF 84 vs current KF 178
+[DBOW] cur=179 t=1403636931.5016665 loop=82,47,60, merge=
+[ABORT-NEAR] candidate KF 82 vs current KF 179
+[ABORT-NEAR] candidate KF 60 vs current KF 179
+[DBOW] cur=180 t=1403636931.9016666 loop=121, merge=
+[ABORT-NEAR] candidate KF 121 vs current KF 180
+[DBOW] cur=181 t=1403636932.2516665 loop=84,135, merge=
+[ABORT-NEAR] candidate KF 84 vs current KF 181
+[ABORT-NEAR] candidate KF 135 vs current KF 181
+[DBOW] cur=182 t=1403636932.6016665 loop=47,60,42, merge=
+[ABORT-NEAR] candidate KF 60 vs current KF 182
+[ABORT-NEAR] candidate KF 42 vs current KF 182
+[DBOW] cur=183 t=1403636932.9516664 loop=70,76,118, merge=
+[ABORT-NEAR] candidate KF 70 vs current KF 183
+[ABORT-NEAR] candidate KF 76 vs current KF 183
+[ABORT-NEAR] candidate KF 118 vs current KF 183
+[DBOW] cur=184 t=1403636933.3516665 loop=60,123, merge=
+[ABORT-NEAR] candidate KF 60 vs current KF 184
+[DBOW] cur=185 t=1403636933.7516665 loop=81,135,117, merge=
+[ABORT-NEAR] candidate KF 81 vs current KF 185
+[ABORT-NEAR] candidate KF 117 vs current KF 185
+[DBOW] cur=186 t=1403636934.1516664 loop=76,47,60, merge=
+[ABORT-NEAR] candidate KF 76 vs current KF 186
+[ABORT-NEAR] candidate KF 47 vs current KF 186
+[ABORT-NEAR] candidate KF 60 vs current KF 186
+[DBOW] cur=187 t=1403636934.5516665 loop=76,89, merge=
+[ABORT-NEAR] candidate KF 89 vs current KF 187
+[DBOW] cur=188 t=1403636934.9016666 loop=89,5, merge=
+[DBOW] cur=189 t=1403636935.2516665 loop=89, merge=
+[DBOW] cur=190 t=1403636935.6016665 loop=76,89, merge=
+[DBOW] cur=191 t=1403636936.0016665 loop=5, merge=
+[DBOW] cur=192 t=1403636936.4016666 loop=89, merge=
+[DBOW] cur=193 t=1403636936.8016665 loop=89, merge=
+[DBOW] cur=194 t=1403636937.1516664 loop=89,5, merge=
+[DBOW] cur=195 t=1403636937.5516665 loop=89,5, merge=
+[DBOW] cur=196 t=1403636937.9516664 loop=76,89, merge=
+[DBOW] cur=197 t=1403636938.3016665 loop=76,89,5, merge=
+[DBOW] cur=198 t=1403636938.7016666 loop=5, merge=
+[DBOW] cur=199 t=1403636939.1016665 loop=89,1, merge=
+[DBOW] cur=200 t=1403636939.5016665 loop=89,3, merge=
+[DBOW] cur=201 t=1403636939.9016666 loop=89,5, merge=
+[DBOW] cur=202 t=1403636940.3016665 loop=76,89,4, merge=
+[DBOW] cur=203 t=1403636940.7016666 loop=5, merge=
+[DBOW] cur=204 t=1403636941.0516665 loop=89, merge=
+[DBOW] cur=205 t=1403636941.4016666 loop=76,89,2, merge=
+[DBOW] cur=206 t=1403636942.0016665 loop=76,89,4, merge=
+[DBOW] cur=207 t=1403636942.3016665 loop=76,89,1, merge=
+[DBOW] cur=208 t=1403636942.6516664 loop=76,89,1, merge=
+[DBOW] cur=209 t=1403636942.9016666 loop=76,5, merge=
+[DBOW] cur=210 t=1403636943.1516664 loop=76,89,1, merge=
+[DBOW] cur=211 t=1403636943.3516665 loop=76,89,2, merge=
+[DBOW] cur=212 t=1403636943.5516665 loop=76,89,4, merge=
+[DBOW] cur=213 t=1403636943.7516665 loop=76,89,5, merge=
+[DBOW] cur=214 t=1403636943.9016666 loop=76,89, merge=
+[DBOW] cur=215 t=1403636944.0516665 loop=89,5, merge=
+[DBOW] cur=216 t=1403636944.2516665 loop=76, merge=
+[DBOW] cur=217 t=1403636944.4016666 loop=89,1, merge=
+[DBOW] cur=218 t=1403636944.6016665 loop=89,4, merge=
+[DBOW] cur=219 t=1403636944.7516665 loop=76,89, merge=
+[DBOW] cur=220 t=1403636944.9516664 loop=76,89,2, merge=
+[DBOW] cur=221 t=1403636945.2016666 loop=76,89,5, merge=
+[DBOW] cur=222 t=1403636945.4016666 loop=76,89, merge=
+[DBOW] cur=223 t=1403636945.6016665 loop=89,4, merge=
+[DBOW] cur=224 t=1403636945.8016665 loop=89, merge=
+[DBOW] cur=225 t=1403636946.0516665 loop=76, merge=
+[DBOW] cur=226 t=1403636946.3016665 loop=4, merge=
+[DBOW] cur=227 t=1403636946.5516665 loop=76,4, merge=
+[DBOW] cur=228 t=1403636946.8016665 loop=76,89, merge=
+[DBOW] cur=229 t=1403636947.0516665 loop=89,76,1, merge=
+[DBOW] cur=230 t=1403636947.3516665 loop=76, merge=
+[DBOW] cur=231 t=1403636947.6516664 loop=76,89,4, merge=
+[DBOW] cur=232 t=1403636947.9016666 loop=76,89,5, merge=
+[DBOW] cur=233 t=1403636948.3516665 loop=89,1, merge=
+[DBOW] cur=234 t=1403636948.6516664 loop=89, merge=
+[DBOW] cur=235 t=1403636948.9516664 loop=89,2, merge=
+[DBOW] cur=236 t=1403636949.2516665 loop=76,2, merge=
+[DBOW] cur=237 t=1403636949.6516664 loop=89,5, merge=
+[DBOW] cur=238 t=1403636950.0016665 loop=76,3, merge=
+[DBOW] cur=239 t=1403636950.3516665 loop=5, merge=
+[DBOW] cur=240 t=1403636950.7016666 loop=89,3, merge=
+[DBOW] cur=241 t=1403636951.0516665 loop=76,89,3, merge=
+[DBOW] cur=242 t=1403636951.4516664 loop=76,89,1, merge=
+[DBOW] cur=243 t=1403636951.8516665 loop=89,4, merge=
+[DBOW] cur=244 t=1403636952.3016665 loop=76,89,5, merge=
+[DBOW] cur=245 t=1403636952.7516665 loop=89,5, merge=
+[DBOW] cur=246 t=1403636953.2016666 loop=76,89, merge=
+[DBOW] cur=247 t=1403636953.7016666 loop=76, merge=
+[DBOW] cur=248 t=1403636954.2016666 loop=89, merge=
+[DBOW] cur=249 t=1403636954.8016665 loop=76, merge=
+[DBOW] cur=250 t=1403636955.3516665 loop=76,89,2, merge=
+[DBOW] cur=251 t=1403636955.9016666 loop=76,89,2, merge=
+[DBOW] cur=252 t=1403636956.4016666 loop=2, merge=
+[DBOW] cur=253 t=1403636956.8516665 loop=89,4, merge=
+[DBOW] cur=254 t=1403636957.4516664 loop=76,89,3, merge=
+[DBOW] cur=255 t=1403636958.2016666 loop=60,47, merge=
+[ABORT-NEAR] candidate KF 60 vs current KF 255
+[ABORT-NEAR] candidate KF 47 vs current KF 255
+[DBOW] cur=256 t=1403636959.4016666 loop=47,60,76, merge=
+[ABORT-NEAR] candidate KF 47 vs current KF 256
+[ABORT-NEAR] candidate KF 60 vs current KF 256
+[ABORT-NEAR] candidate KF 76 vs current KF 256
+[DBOW] cur=257 t=1403636960.3516665 loop=47,76,70, merge=
+[ABORT-NEAR] candidate KF 47 vs current KF 257
+[ABORT-NEAR] candidate KF 76 vs current KF 257
+[ABORT-NEAR] candidate KF 70 vs current KF 257
+[DBOW] cur=258 t=1403636961.1016665 loop=89, merge=
+[ABORT-NEAR] candidate KF 89 vs current KF 258
+[DBOW] cur=259 t=1403636961.8016665 loop=89, merge=
+[ABORT-NEAR] candidate KF 89 vs current KF 259
+[DBOW] cur=260 t=1403636962.3016665 loop=205,94,239, merge=
+[ABORT-NEAR] candidate KF 94 vs current KF 260
+[DBOW] cur=261 t=1403636962.8016665 loop=47,76,89, merge=
+[ABORT-NEAR] candidate KF 47 vs current KF 261
+[ABORT-NEAR] candidate KF 76 vs current KF 261
+[ABORT-NEAR] candidate KF 89 vs current KF 261
+[DBOW] cur=262 t=1403636963.3016665 loop=197, merge=
+[ABORT-NEAR] candidate KF 197 vs current KF 262
+[DBOW] cur=263 t=1403636963.8516665 loop=82,47,70, merge=
+[ABORT-NEAR] candidate KF 82 vs current KF 263
+[ABORT-NEAR] candidate KF 70 vs current KF 263
+[DBOW] cur=264 t=1403636964.4016666 loop=89, merge=
+[ABORT-NEAR] candidate KF 89 vs current KF 264
+[DBOW] cur=265 t=1403636965.0016665 loop=89, merge=
+[ABORT-NEAR] candidate KF 89 vs current KF 265
+[DBOW] cur=266 t=1403636965.5016665 loop=89,94, merge=
+[ABORT-NEAR] candidate KF 94 vs current KF 266
+[DBOW] cur=267 t=1403636966.5516665 loop=89, merge=
+[DBOW] cur=268 t=1403636967.1016665 loop=76,89,94, merge=
+[ABORT-NEAR] candidate KF 94 vs current KF 268
+[DBOW] cur=269 t=1403636968.0516665 loop=89,94, merge=
+[ABORT-NEAR] candidate KF 94 vs current KF 269
+[DBOW] cur=270 t=1403636968.5516665 loop=76,89,94, merge=
+[ABORT-NEAR] candidate KF 94 vs current KF 270
+[DBOW] cur=271 t=1403636969.0516665 loop=47,69,206, merge=
+[ABORT-NEAR] candidate KF 69 vs current KF 271
+[DBOW] cur=272 t=1403636969.5516665 loop=76, merge=
+[DBOW] cur=273 t=1403636970.1016665 loop=47,43,206, merge=
+[DBOW] cur=274 t=1403636970.6016665 loop=248,91,181, merge=
+[ABORT-NEAR] candidate KF 91 vs current KF 274
+[DBOW] cur=275 t=1403636971.1516664 loop=89, merge=
+[ABORT-NEAR] candidate KF 89 vs current KF 275
+[DBOW] cur=276 t=1403636971.6516664 loop=81,47,43, merge=
+[ABORT-NEAR] candidate KF 81 vs current KF 276
+[DBOW] cur=277 t=1403636972.1516664 loop=89, merge=
+[DBOW] cur=278 t=1403636974.1516664 loop=89,80, merge=
+[ABORT-NEAR] candidate KF 89 vs current KF 278
+[ABORT-NEAR] candidate KF 80 vs current KF 278
+[DBOW] cur=279 t=1403636976.6516664 loop=47,43,69, merge=
+[ABORT-NEAR] candidate KF 47 vs current KF 279
+[ABORT-NEAR] candidate KF 69 vs current KF 279
+[DBOW] cur=280 t=1403636977.8516665 loop=47,60,45, merge=
+[ABORT-NEAR] candidate KF 47 vs current KF 280
+[ABORT-NEAR] candidate KF 60 vs current KF 280
+[DBOW] cur=281 t=1403636978.9516664 loop=70, merge=
+[ABORT-NEAR] candidate KF 70 vs current KF 281
+[DBOW] cur=282 t=1403636979.6516664 loop=47,60,83, merge=
+[ABORT-NEAR] candidate KF 47 vs current KF 282
+[ABORT-NEAR] candidate KF 60 vs current KF 282
+[ABORT-NEAR] candidate KF 83 vs current KF 282
+[DBOW] cur=283 t=1403636981.1016665 loop=47,60,38, merge=
+[ABORT-NEAR] candidate KF 47 vs current KF 283
+[ABORT-NEAR] candidate KF 60 vs current KF 283
+[ABORT-NEAR] candidate KF 38 vs current KF 283
+[DBOW] cur=284 t=1403636982.2016666 loop=47,60,43, merge=
+[ABORT-NEAR] candidate KF 47 vs current KF 284
+[ABORT-NEAR] candidate KF 60 vs current KF 284
+[DBOW] cur=285 t=1403636983.2516665 loop=45,43,267, merge=
+[ABORT-NEAR] candidate KF 267 vs current KF 285
+[DBOW] cur=286 t=1403636984.3016665 loop=45,38,87, merge=
+[ABORT-NEAR] candidate KF 38 vs current KF 286
+[ABORT-NEAR] candidate KF 87 vs current KF 286
+[DBOW] cur=287 t=1403636985.3016665 loop=59, merge=
+[ABORT-NEAR] candidate KF 59 vs current KF 287
+[DBOW] cur=288 t=1403636986.1516664 loop=272, merge=
+[ABORT-NEAR] candidate KF 272 vs current KF 288
+[DBOW] cur=289 t=1403636986.9516664 loop=45,272, merge=
+[ABORT-NEAR] candidate KF 272 vs current KF 289
+[DBOW] cur=290 t=1403636987.8016665 loop=60,45,43, merge=
+[ABORT-NEAR] candidate KF 60 vs current KF 290
+[DBOW] cur=291 t=1403636988.7016666 loop=27, merge=
+[ABORT-NEAR] candidate KF 27 vs current KF 291
+[DBOW] cur=292 t=1403636989.4516664 loop=43,60,87, merge=
+[ABORT-NEAR] candidate KF 60 vs current KF 292
+[ABORT-NEAR] candidate KF 87 vs current KF 292
+[DBOW] cur=293 t=1403636990.2516665 loop=43,276, merge=
+[ABORT-NEAR] candidate KF 276 vs current KF 293
+[DBOW] cur=294 t=1403636991.1516664 loop=45,43,69, merge=
+[ABORT-NEAR] candidate KF 69 vs current KF 294
+[DBOW] cur=295 t=1403636992.3516665 loop=45,76, merge=
+[ABORT-NEAR] candidate KF 76 vs current KF 295
+[DBOW] cur=296 t=1403636993.4516664 loop=45,60,89, merge=
+[ABORT-NEAR] candidate KF 60 vs current KF 296
+[ABORT-NEAR] candidate KF 89 vs current KF 296
+[DBOW] cur=297 t=1403636994.7016666 loop=43,69,60, merge=
+[ABORT-NEAR] candidate KF 43 vs current KF 297
+[ABORT-NEAR] candidate KF 69 vs current KF 297
+[ABORT-NEAR] candidate KF 60 vs current KF 297
+[DBOW] cur=298 t=1403636996.8016665 loop=39, merge=
+[ABORT-NEAR] candidate KF 39 vs current KF 298
+[DBOW] cur=299 t=1403636998.0516665 loop=45,39, merge=
+[ABORT-NEAR] candidate KF 39 vs current KF 299
+[DBOW] cur=300 t=1403637000.2016666 loop=45,39, merge=
+[ABORT-NEAR] candidate KF 39 vs current KF 300
+[DBOW] cur=301 t=1403637001.6016665 loop=45,39, merge=
+[ABORT-NEAR] candidate KF 39 vs current KF 301
+[DBOW] cur=302 t=1403637002.7516665 loop=45,39, merge=
+[ABORT-NEAR] candidate KF 39 vs current KF 302
+[DBOW] cur=303 t=1403637003.8516665 loop=45,39, merge=
+[ABORT-NEAR] candidate KF 45 vs current KF 303
+[ABORT-NEAR] candidate KF 39 vs current KF 303
+[DBOW] cur=304 t=1403637004.8016665 loop=39,251, merge=
+[ABORT-NEAR] candidate KF 39 vs current KF 304
+[ABORT-NEAR] candidate KF 251 vs current KF 304
+[DBOW] cur=305 t=1403637005.8516665 loop=70, merge=
+[ABORT-NEAR] candidate KF 70 vs current KF 305
+[DBOW] cur=306 t=1403637006.9016666 loop=206,211,227, merge=
+[ABORT-NEAR] candidate KF 206 vs current KF 306
+[ABORT-NEAR] candidate KF 227 vs current KF 306
+[DBOW] cur=307 t=1403637007.8516665 loop=211,248,233, merge=
+[ABORT-NEAR] candidate KF 248 vs current KF 307
+[DBOW] cur=308 t=1403637008.6516664 loop=249, merge=
+[ABORT-NEAR] candidate KF 249 vs current KF 308
+[DBOW] cur=309 t=1403637009.4516664 loop=233,65,189, merge=
+[ABORT-NEAR] candidate KF 65 vs current KF 309
+[ABORT-NEAR] candidate KF 189 vs current KF 309
+[DBOW] cur=310 t=1403637010.0516665 loop=249,233,189, merge=
+[ABORT-NEAR] candidate KF 189 vs current KF 310
+[SESSION] ChangeDataset requested
+Creation of new map with id: 1
+Stored map with ID: 0
+Creation of new map with last KF id: 311
+First KF:311; Map init KF:311
+New Map created with 157 points
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+Fail to track local map!
+SYSTEM-> Reseting active map in monocular case
+LM: Active map reset recieved
+LM: Active map reset, waiting...
+LM: Reseting current map in Local Mapping...
+LM: End reseting Local Mapping...
+LM: Reset free the mutex
+LM: Active map reset, Done!!!
+mnFirstFrameId = 7
+mnInitialFrameId = 3035
+55 Frames set to lost
+First KF:313; Map init KF:311
+New Map created with 127 points
+Fail to track local map!
+Relocalized!!
+[DBOW] cur=324 t=1403638526.9778295 loop= merge=27,80,89,
+[DBOW] cur=325 t=1403638527.0778294 loop= merge=27,80,
+[DBOW] cur=326 t=1403638527.1778293 loop= merge=27,80,
+[DBOW] cur=327 t=1403638527.3278296 loop= merge=27,89,
+[DBOW] cur=328 t=1403638527.4778295 loop= merge=27,
+[DBOW] cur=329 t=1403638527.9278295 loop= merge=80,89,
+[DBOW] cur=330 t=1403638528.3778293 loop= merge=27,80,89,
+[DBOW] cur=331 t=1403638528.7278295 loop= merge=80,89,
+[DBOW] cur=332 t=1403638529.2778294 loop= merge=89,
+[DBOW] cur=333 t=1403638529.4278295 loop= merge=27,89,
+[DBOW] cur=334 t=1403638529.5778294 loop= merge=89,
+[DBOW] cur=335 t=1403638529.7278295 loop= merge=89,
+[DBOW] cur=336 t=1403638529.8778293 loop= merge=27,80,89,
+[DBOW] cur=337 t=1403638530.0278294 loop= merge=27,89,
+[DBOW] cur=338 t=1403638530.1778293 loop= merge=89,
+[DBOW] cur=339 t=1403638530.3278296 loop= merge=89,
+[DBOW] cur=340 t=1403638530.4778295 loop= merge=27,89,
+[DBOW] cur=341 t=1403638530.6278296 loop= merge=27,80,89,
+[DBOW] cur=342 t=1403638530.7778294 loop= merge=27,89,
+[DBOW] cur=343 t=1403638530.9278295 loop= merge=27,80,89,
+[DBOW] cur=344 t=1403638531.4778295 loop= merge=89,
+[DBOW] cur=345 t=1403638538.9778295 loop= merge=80,89,
+[DBOW] cur=346 t=1403638539.1778293 loop= merge=80,89,
+[DBOW] cur=347 t=1403638539.3778293 loop= merge=80,89,
+[DBOW] cur=348 t=1403638539.6278296 loop= merge=89,
+[DBOW] cur=349 t=1403638539.8778293 loop= merge=80,89,
+[DBOW] cur=350 t=1403638540.1278296 loop= merge=89,
+[DBOW] cur=351 t=1403638540.3778293 loop= merge=89,
+[DBOW] cur=352 t=1403638540.5778294 loop= merge=89,
+[DBOW] cur=353 t=1403638540.8278296 loop= merge=27,89,
+[DBOW] cur=354 t=1403638541.0778294 loop= merge=80,89,
+[DBOW] cur=355 t=1403638541.3278296 loop= merge=89,
+[DBOW] cur=356 t=1403638541.5778294 loop= merge=27,
+[DBOW] cur=357 t=1403638541.8278296 loop= merge=89,
+[DBOW] cur=358 t=1403638542.0778294 loop= merge=27,89,
+[DBOW] cur=359 t=1403638542.3278296 loop= merge=27,
+[DBOW] cur=360 t=1403638542.5778294 loop= merge=27,89,
+[DBOW] cur=361 t=1403638542.8278296 loop= merge=80,89,27,
+[DBOW] cur=362 t=1403638543.0778294 loop= merge=80,89,
+[DBOW] cur=363 t=1403638543.3278296 loop= merge=89,
+[DBOW] cur=364 t=1403638543.6278296 loop= merge=27,89,
+[DBOW] cur=365 t=1403638543.9278295 loop= merge=80,
+[DBOW] cur=366 t=1403638544.1778293 loop= merge=27,
+[DBOW] cur=367 t=1403638544.4278295 loop= merge=27,80,
+[DBOW] cur=368 t=1403638544.6778293 loop= merge=80,89,
+[DBOW] cur=369 t=1403638544.9278295 loop= merge=27,89,
+[DBOW] cur=370 t=1403638545.2278295 loop= merge=80,
+[DBOW] cur=371 t=1403638545.4278295 loop= merge=80,89,
+[DBOW] cur=372 t=1403638545.6278296 loop= merge=27,
+[DBOW] cur=373 t=1403638545.8278296 loop= merge=27,80,89,
+[DBOW] cur=374 t=1403638545.9778295 loop= merge=27,
+[DBOW] cur=375 t=1403638546.1278296 loop= merge=27,89,
+[DBOW] cur=376 t=1403638546.2778294 loop= merge=27,80,89,
+[DBOW] cur=377 t=1403638546.4278295 loop=313, merge=80,
+[ABORT-NEAR] candidate KF 313 vs current KF 377
+[DBOW] cur=378 t=1403638546.6278296 loop=313, merge=27,80,89,
+[DBOW] cur=379 t=1403638546.8278296 loop=314, merge=89,
+[DBOW] cur=380 t=1403638547.0278294 loop= merge=89,
+[DBOW] cur=381 t=1403638547.2278295 loop= merge=89,
+[DBOW] cur=382 t=1403638547.4278295 loop=313, merge=27,89,
+[DBOW] cur=383 t=1403638547.6278296 loop=314, merge=27,80,89,
+[DBOW] cur=384 t=1403638547.8278296 loop= merge=27,80,89,
+[DBOW] cur=385 t=1403638548.0278294 loop=314, merge=27,89,
+[DBOW] cur=386 t=1403638548.2778294 loop= merge=27,80,89,
+[DBOW] cur=387 t=1403638548.4778295 loop= merge=27,80,89,
+[DBOW] cur=388 t=1403638548.7278295 loop=314, merge=80,89,
+[DBOW] cur=389 t=1403638548.9778295 loop=313, merge=80,89,
+[DBOW] cur=390 t=1403638549.2278295 loop=313, merge=27,89,
+[DBOW] cur=391 t=1403638549.4778295 loop=313, merge=27,80,89,
+[DBOW] cur=392 t=1403638549.7278295 loop=313, merge=80,89,
+[DBOW] cur=393 t=1403638549.9778295 loop=314, merge=27,80,89,
+[DBOW] cur=394 t=1403638550.2278295 loop= merge=89,
+[DBOW] cur=395 t=1403638550.4778295 loop=314, merge=27,80,89,
+[DBOW] cur=396 t=1403638550.7278295 loop=313, merge=89,
+[DBOW] cur=397 t=1403638550.9778295 loop= merge=80,89,
+[DBOW] cur=398 t=1403638551.2278295 loop=314, merge=89,
+[DBOW] cur=399 t=1403638551.4778295 loop=314, merge=27,80,89,
+[DBOW] cur=400 t=1403638551.7278295 loop= merge=27,89,
+[DBOW] cur=401 t=1403638552.0278294 loop= merge=27,89,
+[DBOW] cur=402 t=1403638552.3278296 loop=314, merge=27,80,89,
+[DBOW] cur=403 t=1403638552.6278296 loop= merge=27,
+[DBOW] cur=404 t=1403638552.9278295 loop= merge=27,80,89,
+[DBOW] cur=405 t=1403638553.2278295 loop=314, merge=27,89,
+[DBOW] cur=406 t=1403638553.5278294 loop= merge=89,
+[DBOW] cur=407 t=1403638553.8278296 loop= merge=80,89,
+[DBOW] cur=408 t=1403638554.1278296 loop=314, merge=27,80,89,
+[DBOW] cur=409 t=1403638554.4278295 loop=314, merge=80,
+[DBOW] cur=410 t=1403638554.7778294 loop=314, merge=80,89,
+[DBOW] cur=411 t=1403638555.1278296 loop=314, merge=27,80,89,
+[DBOW] cur=412 t=1403638555.4778295 loop= merge=27,89,
+[DBOW] cur=413 t=1403638555.8278296 loop= merge=80,89,
+[DBOW] cur=414 t=1403638556.1778293 loop=314, merge=27,80,89,
+[DBOW] cur=415 t=1403638556.5278294 loop= merge=27,89,
+[DBOW] cur=416 t=1403638556.9278295 loop= merge=80,89,
+[DBOW] cur=417 t=1403638557.3278296 loop= merge=27,80,90,
+[DBOW] cur=418 t=1403638557.7278295 loop= merge=89,
+[DBOW] cur=419 t=1403638558.0278294 loop=314, merge=
+[DBOW] cur=420 t=1403638558.2278295 loop=313, merge=89,
+[DBOW] cur=421 t=1403638558.4278295 loop=314, merge=80,89,
+[ABORT-NEAR] candidate KF 314 vs current KF 421
+[DBOW] cur=422 t=1403638558.6778293 loop= merge=80,89,
+[DBOW] cur=423 t=1403638558.8778293 loop= merge=89,
+[DBOW] cur=424 t=1403638559.0778294 loop= merge=27,80,89,
+[DBOW] cur=425 t=1403638559.2778294 loop= merge=27,80,89,
+[DBOW] cur=426 t=1403638559.4778295 loop=314, merge=80,89,
+[ABORT-NEAR] candidate KF 314 vs current KF 426
+[DBOW] cur=427 t=1403638559.6278296 loop= merge=89,
+[DBOW] cur=428 t=1403638559.8778293 loop=314, merge=27,80,89,
+[DBOW] cur=429 t=1403638560.0778294 loop= merge=80,
+[DBOW] cur=430 t=1403638560.2278295 loop=314, merge=80,
+[DBOW] cur=431 t=1403638560.3778293 loop=313, merge=80,
+[DBOW] cur=432 t=1403638560.5278294 loop=313, merge=89,
+[DBOW] cur=433 t=1403638560.6778293 loop=314, merge=27,89,
+[ABORT-NEAR] candidate KF 314 vs current KF 433
+[DBOW] cur=434 t=1403638560.8778293 loop= merge=27,80,89,
+[DBOW] cur=435 t=1403638561.0278294 loop=314, merge=80,89,
+[ABORT-NEAR] candidate KF 314 vs current KF 435
+[DBOW] cur=436 t=1403638561.1778293 loop=314, merge=27,89,
+[ABORT-NEAR] candidate KF 314 vs current KF 436
+[DBOW] cur=437 t=1403638561.3278296 loop= merge=27,89,
+[DBOW] cur=438 t=1403638561.5278294 loop= merge=27,80,89,
+[DBOW] cur=439 t=1403638561.6778293 loop=314, merge=
+[ABORT-NEAR] candidate KF 314 vs current KF 439
+[DBOW] cur=440 t=1403638561.8778293 loop= merge=89,
+[DBOW] cur=441 t=1403638562.0778294 loop= merge=27,
+[DBOW] cur=442 t=1403638562.2778294 loop=314, merge=27,80,
+[ABORT-NEAR] candidate KF 314 vs current KF 442
+[DBOW] cur=443 t=1403638562.4778295 loop= merge=80,89,
+[DBOW] cur=444 t=1403638562.6778293 loop= merge=27,89,
+[DBOW] cur=445 t=1403638562.8778293 loop= merge=27,80,89,
+[DBOW] cur=446 t=1403638563.0778294 loop=314, merge=27,89,
+[ABORT-NEAR] candidate KF 314 vs current KF 446
+[DBOW] cur=447 t=1403638563.2778294 loop=314, merge=80,89,
+[ABORT-NEAR] candidate KF 314 vs current KF 447
+[DBOW] cur=448 t=1403638563.4778295 loop=314, merge=80,89,
+[ABORT-NEAR] candidate KF 314 vs current KF 448
+[DBOW] cur=449 t=1403638563.6778293 loop= merge=27,80,89,
+[DBOW] cur=450 t=1403638563.9278295 loop= merge=27,80,89,
+[DBOW] cur=451 t=1403638564.2278295 loop=314, merge=89,
+[ABORT-NEAR] candidate KF 314 vs current KF 451
+[DBOW] cur=452 t=1403638564.4278295 loop=314, merge=27,80,89,
+[ABORT-NEAR] candidate KF 314 vs current KF 452
+[DBOW] cur=453 t=1403638564.6278296 loop= merge=27,89,
+[DBOW] cur=454 t=1403638564.8278296 loop=314, merge=
+[ABORT-NEAR] candidate KF 314 vs current KF 454
+[DBOW] cur=455 t=1403638565.0278294 loop= merge=89,
+[DBOW] cur=456 t=1403638565.2778294 loop= merge=89,
+[DBOW] cur=457 t=1403638565.5278294 loop= merge=80,89,
+[DBOW] cur=458 t=1403638565.7278295 loop=314, merge=80,89,
+[ABORT-NEAR] candidate KF 314 vs current KF 458
+[DBOW] cur=459 t=1403638565.9278295 loop= merge=80,89,
+[DBOW] cur=460 t=1403638566.1278296 loop= merge=27,89,
+[DBOW] cur=461 t=1403638566.3278296 loop= merge=89,
+[DBOW] cur=462 t=1403638566.5278294 loop= merge=89,
+[DBOW] cur=463 t=1403638566.7278295 loop= merge=27,80,
+[DBOW] cur=464 t=1403638566.9778295 loop= merge=80,89,
+[DBOW] cur=465 t=1403638567.2278295 loop= merge=80,89,
+[DBOW] cur=466 t=1403638567.4778295 loop= merge=80,89,
+[DBOW] cur=467 t=1403638567.6778293 loop= merge=27,80,89,
+[DBOW] cur=468 t=1403638567.9778295 loop= merge=89,
+[DBOW] cur=469 t=1403638568.4278295 loop= merge=27,80,89,
+[DBOW] cur=470 t=1403638568.7778294 loop= merge=80,89,
+[DBOW] cur=471 t=1403638569.8278296 loop= merge=27,80,89,
+[DBOW] cur=472 t=1403638570.7778294 loop= merge=80,89,
+[DBOW] cur=473 t=1403638571.1278296 loop= merge=27,89,
+[DBOW] cur=474 t=1403638571.4778295 loop= merge=27,
+[DBOW] cur=475 t=1403638571.8278296 loop= merge=27,89,
+[DBOW] cur=476 t=1403638572.1778293 loop= merge=89,
+[DBOW] cur=477 t=1403638572.5278294 loop= merge=27,80,89,
+[DBOW] cur=478 t=1403638572.8278296 loop= merge=27,89,
+[DBOW] cur=479 t=1403638573.1278296 loop= merge=27,
+[DBOW] cur=480 t=1403638573.3778293 loop= merge=27,80,89,
+[DBOW] cur=481 t=1403638573.6278296 loop= merge=27,89,
+[DBOW] cur=482 t=1403638573.9278295 loop= merge=89,
+[DBOW] cur=483 t=1403638574.1778293 loop= merge=27,80,89,
+[DBOW] cur=484 t=1403638574.3778293 loop= merge=89,
+[DBOW] cur=485 t=1403638574.5778294 loop=314, merge=27,89,
+[ABORT-NEAR] candidate KF 314 vs current KF 485
+[DBOW] cur=486 t=1403638574.7778294 loop=314, merge=27,80,89,
+[ABORT-NEAR] candidate KF 314 vs current KF 486
+[DBOW] cur=487 t=1403638574.9778295 loop=314, merge=27,89,
+[ABORT-NEAR] candidate KF 314 vs current KF 487
+[DBOW] cur=488 t=1403638575.1778293 loop=314, merge=89,
+[ABORT-NEAR] candidate KF 314 vs current KF 488
+[DBOW] cur=489 t=1403638575.4778295 loop=314, merge=80,
+[ABORT-NEAR] candidate KF 314 vs current KF 489
+[DBOW] cur=490 t=1403638575.6778293 loop=314, merge=
+[ABORT-NEAR] candidate KF 314 vs current KF 490
+[DBOW] cur=491 t=1403638575.8278296 loop=314, merge=27,80,
+[ABORT-NEAR] candidate KF 314 vs current KF 491
+[DBOW] cur=492 t=1403638576.0278294 loop=314, merge=89,
+[ABORT-NEAR] candidate KF 314 vs current KF 492
+[DBOW] cur=493 t=1403638576.1778293 loop=314, merge=80,89,
+[ABORT-NEAR] candidate KF 314 vs current KF 493
+[DBOW] cur=494 t=1403638576.3278296 loop=314, merge=80,89,
+[ABORT-NEAR] candidate KF 314 vs current KF 494
+[DBOW] cur=495 t=1403638576.4778295 loop=314, merge=27,80,89,
+[ABORT-NEAR] candidate KF 314 vs current KF 495
+[DBOW] cur=496 t=1403638576.6778293 loop=314, merge=
+[ABORT-NEAR] candidate KF 314 vs current KF 496
+[DBOW] cur=497 t=1403638576.8778293 loop=314, merge=80,89,
+[ABORT-NEAR] candidate KF 314 vs current KF 497
+[DBOW] cur=498 t=1403638577.0778294 loop=313, merge=80,89,
+[ABORT-NEAR] candidate KF 313 vs current KF 498
+[DBOW] cur=499 t=1403638577.2778294 loop=314, merge=
+[ABORT-NEAR] candidate KF 314 vs current KF 499
+[DBOW] cur=500 t=1403638577.4778295 loop=314, merge=
+[ABORT-NEAR] candidate KF 314 vs current KF 500
+[DBOW] cur=501 t=1403638577.6778293 loop=313, merge=
+[DBOW] cur=502 t=1403638577.9278295 loop=314, merge=80,89,
+[DBOW] cur=503 t=1403638578.1278296 loop=314, merge=27,
+[DBOW] cur=504 t=1403638578.3778293 loop=313, merge=27,80,89,
+[DBOW] cur=505 t=1403638578.6278296 loop=314, merge=80,
+[DBOW] cur=506 t=1403638578.8778293 loop=313, merge=
+[DBOW] cur=507 t=1403638579.1278296 loop=314, merge=89,
+[DBOW] cur=508 t=1403638579.4278295 loop=313, merge=27,80,
+[DBOW] cur=509 t=1403638579.6778293 loop=314, merge=
+[DBOW] cur=510 t=1403638579.9778295 loop=314, merge=89,
+[DBOW] cur=511 t=1403638580.2778294 loop=314, merge=80,
+[DBOW] cur=512 t=1403638580.5778294 loop=314, merge=94,
+[ABORT-NEAR] candidate KF 314 vs current KF 512
+[DBOW] cur=513 t=1403638580.8278296 loop=314, merge=27,80,89,
+[ABORT-NEAR] candidate KF 314 vs current KF 513
+[DBOW] cur=514 t=1403638581.2778294 loop=314, merge=80,89,
+[DBOW] cur=515 t=1403638581.6278296 loop=314, merge=245,27,80,
+[ABORT-NEAR] candidate KF 314 vs current KF 515
+[DBOW] cur=516 t=1403638581.9278295 loop=314, merge=27,80,
+[ABORT-NEAR] candidate KF 314 vs current KF 516
+[DBOW] cur=517 t=1403638582.3778293 loop=314, merge=89,
+[ABORT-NEAR] candidate KF 314 vs current KF 517
+[DBOW] cur=518 t=1403638582.6778293 loop=314, merge=244,234,80,
+[ABORT-NEAR] candidate KF 314 vs current KF 518
+[DBOW] cur=519 t=1403638582.9778295 loop=314, merge=94,89,
+[ABORT-NEAR] candidate KF 314 vs current KF 519
+[DBOW] cur=520 t=1403638583.2778294 loop=314, merge=
+[ABORT-NEAR] candidate KF 314 vs current KF 520
+[DBOW] cur=521 t=1403638583.5778294 loop=314, merge=
+[ABORT-NEAR] candidate KF 314 vs current KF 521
+[DBOW] cur=522 t=1403638583.8778293 loop=314, merge=27,
+[ABORT-NEAR] candidate KF 314 vs current KF 522
+[DBOW] cur=523 t=1403638584.1778293 loop= merge=27,
+[DBOW] cur=524 t=1403638584.5778294 loop=313, merge=27,
+[ABORT-NEAR] candidate KF 313 vs current KF 524
+[DBOW] cur=525 t=1403638584.9278295 loop=314, merge=
+[DBOW] cur=526 t=1403638585.2278295 loop=314, merge=27,89,
+[DBOW] cur=527 t=1403638585.5278294 loop=314, merge=27,89,
+[DBOW] cur=528 t=1403638585.8778293 loop=314, merge=
+[ABORT-NEAR] candidate KF 314 vs current KF 528
+[DBOW] cur=529 t=1403638586.1778293 loop=314, merge=89,
+[ABORT-NEAR] candidate KF 314 vs current KF 529
+[DBOW] cur=530 t=1403638586.4778295 loop=314, merge=27,
+[ABORT-NEAR] candidate KF 314 vs current KF 530
+[DBOW] cur=531 t=1403638586.7778294 loop=314, merge=
+[ABORT-NEAR] candidate KF 314 vs current KF 531
+[DBOW] cur=532 t=1403638587.1278296 loop= merge=80,89,
+[DBOW] cur=533 t=1403638587.4778295 loop=314, merge=246,89,
+[ABORT-NEAR] candidate KF 314 vs current KF 533
+[DBOW] cur=534 t=1403638587.8278296 loop=314, merge=89,
+[ABORT-NEAR] candidate KF 314 vs current KF 534
+[DBOW] cur=535 t=1403638588.2278295 loop= merge=27,
+[DBOW] cur=536 t=1403638588.5778294 loop= merge=246,80,
+[DBOW] cur=537 t=1403638588.9778295 loop=314, merge=
+[ABORT-NEAR] candidate KF 314 vs current KF 537
+[DBOW] cur=538 t=1403638589.3278296 loop=313, merge=80,89,
+[ABORT-NEAR] candidate KF 313 vs current KF 538
+[DBOW] cur=539 t=1403638589.6778293 loop=314, merge=89,
+[ABORT-NEAR] candidate KF 314 vs current KF 539
+[DBOW] cur=540 t=1403638590.0278294 loop= merge=27,89,
+[DBOW] cur=541 t=1403638590.3778293 loop= merge=27,89,
+[DBOW] cur=542 t=1403638590.7778294 loop= merge=27,80,89,
+[DBOW] cur=543 t=1403638591.1278296 loop= merge=27,
+[DBOW] cur=544 t=1403638591.5778294 loop= merge=89,
+[DBOW] cur=545 t=1403638592.0278294 loop= merge=27,80,89,
+[DBOW] cur=546 t=1403638592.4278295 loop= merge=89,
+[DBOW] cur=547 t=1403638592.7778294 loop= merge=27,
+[DBOW] cur=548 t=1403638593.1778293 loop= merge=27,80,89,
+[DBOW] cur=549 t=1403638593.4778295 loop= merge=27,80,89,
+[DBOW] cur=550 t=1403638593.7778294 loop= merge=27,
+[DBOW] cur=551 t=1403638594.0778294 loop= merge=27,80,89,
+[DBOW] cur=552 t=1403638594.3278296 loop= merge=80,89,
+[DBOW] cur=553 t=1403638594.5778294 loop= merge=27,80,89,
+[DBOW] cur=554 t=1403638594.8778293 loop= merge=89,
+[DBOW] cur=555 t=1403638595.1778293 loop= merge=80,89,
+[DBOW] cur=556 t=1403638595.5278294 loop= merge=27,80,89,
+[DBOW] cur=557 t=1403638595.8778293 loop= merge=27,80,89,
+[DBOW] cur=558 t=1403638596.2278295 loop= merge=80,89,
+[DBOW] cur=559 t=1403638596.5778294 loop= merge=27,
+[DBOW] cur=560 t=1403638596.9278295 loop= merge=27,89,
+[DBOW] cur=561 t=1403638597.2278295 loop= merge=27,89,
+[DBOW] cur=562 t=1403638597.5778294 loop=314, merge=27,
+[ABORT-NEAR] candidate KF 314 vs current KF 562
+[DBOW] cur=563 t=1403638597.8778293 loop= merge=27,89,
+[DBOW] cur=564 t=1403638598.1278296 loop= merge=27,80,89,
+[DBOW] cur=565 t=1403638598.3778293 loop= merge=27,80,89,
+[DBOW] cur=566 t=1403638598.5778294 loop= merge=89,
+[DBOW] cur=567 t=1403638598.7778294 loop= merge=80,89,
+[DBOW] cur=568 t=1403638598.9778295 loop= merge=89,
+[DBOW] cur=569 t=1403638599.1778293 loop= merge=27,89,
+[DBOW] cur=570 t=1403638599.3778293 loop= merge=27,80,89,
+[DBOW] cur=571 t=1403638599.6278296 loop= merge=80,89,
+[DBOW] cur=572 t=1403638600.0278294 loop= merge=80,
+[DBOW] cur=573 t=1403638600.3778293 loop= merge=27,89,
+[DBOW] cur=574 t=1403638600.7278295 loop=314, merge=27,89,
+[ABORT-NEAR] candidate KF 314 vs current KF 574
+[DBOW] cur=575 t=1403638601.0778294 loop= merge=27,89,
+[DBOW] cur=576 t=1403638601.4278295 loop= merge=27,89,
+[DBOW] cur=577 t=1403638601.8278296 loop=314, merge=
+[ABORT-NEAR] candidate KF 314 vs current KF 577
+[DBOW] cur=578 t=1403638602.2278295 loop= merge=27,
+[DBOW] cur=579 t=1403638602.5778294 loop= merge=89,
+[DBOW] cur=580 t=1403638602.9778295 loop= merge=27,80,89,
+[DBOW] cur=581 t=1403638603.4778295 loop= merge=80,89,
+[DBOW] cur=582 t=1403638603.8778293 loop=314, merge=27,80,89,
+[DBOW] cur=583 t=1403638604.2778294 loop= merge=27,80,
+[DBOW] cur=584 t=1403638604.7278295 loop=314, merge=89,
+[DBOW] cur=585 t=1403638605.1278296 loop= merge=80,89,
+[DBOW] cur=586 t=1403638605.5278294 loop=314, merge=27,80,89,
+[DBOW] cur=587 t=1403638605.9278295 loop= merge=27,80,89,
+[DBOW] cur=588 t=1403638606.3278296 loop=314, merge=27,89,
+[DBOW] cur=589 t=1403638606.8778293 loop= merge=27,89,
+[DBOW] cur=590 t=1403638607.9278295 loop=314, merge=27,89,
+[DBOW] cur=591 t=1403638608.4778295 loop= merge=27,
+[DBOW] cur=592 t=1403638609.0778294 loop=314, merge=89,
+[DBOW] cur=593 t=1403638609.5778294 loop=314, merge=27,80,89,
+[DBOW] cur=594 t=1403638610.0278294 loop=313, merge=89,
+[DBOW] cur=595 t=1403638610.6278296 loop= merge=89,
+[DBOW] cur=596 t=1403638611.1278296 loop= merge=27,
+[DBOW] cur=597 t=1403638611.6278296 loop=313, merge=27,80,89,
+[DBOW] cur=598 t=1403638612.1778293 loop= merge=89,
+[DBOW] cur=599 t=1403638612.7278295 loop= merge=27,
+[DBOW] cur=600 t=1403638613.2778294 loop= merge=80,89,
+[DBOW] cur=601 t=1403638613.9278295 loop= merge=80,89,
+[DBOW] cur=602 t=1403638614.5278294 loop=314, merge=89,
+[ABORT-NEAR] candidate KF 314 vs current KF 602
+[DBOW] cur=603 t=1403638615.1278296 loop= merge=80,89,
+[DBOW] cur=604 t=1403638615.6778293 loop= merge=80,
+[DBOW] cur=605 t=1403638616.0278294 loop= merge=89,
+[DBOW] cur=606 t=1403638616.5278294 loop= merge=80,89,
+[DBOW] cur=607 t=1403638617.0278294 loop= merge=27,89,
+[DBOW] cur=608 t=1403638618.1778293 loop= merge=80,89,
+[DBOW] cur=609 t=1403638618.8778293 loop= merge=27,80,
+[DBOW] cur=610 t=1403638619.5778294 loop= merge=27,80,89,
+[DBOW] cur=611 t=1403638620.2278295 loop= merge=80,89,
+[DBOW] cur=612 t=1403638623.8278296 loop= merge=27,80,89,
+[DBOW] cur=613 t=1403638624.7778294 loop= merge=27,80,
+[DBOW] cur=614 t=1403638625.5778294 loop= merge=27,89,
+[DBOW] cur=615 t=1403638626.3278296 loop= merge=27,89,
+[DBOW] cur=616 t=1403638627.1278296 loop= merge=27,
+[DBOW] cur=617 t=1403638627.8778293 loop= merge=89,
+[DBOW] cur=618 t=1403638628.5778294 loop= merge=27,80,89,
+[DBOW] cur=619 t=1403638629.3778293 loop= merge=27,80,89,
+[DBOW] cur=620 t=1403638630.1278296 loop= merge=27,89,
+[DBOW] cur=621 t=1403638630.8778293 loop= merge=89,
+[33m[WARN] [1794560174.110244747]: Shutdown request received.[0m
+[33m[WARN] [1794560174.111544946]: Reason given for shutdown: [user request][0m
+Shutdown
+
+Saving keyframe trajectory to KeyFrameTrajectory.txt ...
+[PROP-FINAL] abort_near_dbow2=285 n_dbow2_stage0=285 n_dbow2_stage1=61 n_dbow2_stage2=765 n_detect_calls=621 us_dbow2_stage0=4819 us_dbow2_stage1=228782 us_dbow2_stage2=4409637 us_detect_total=5993767 queued=0 pending_loop=0 pending_merge=0
+[FINAL STATS] injected=0 verified=0 corrections=0 abortedByNearKF=285
+
+Saving all-maps keyframe trajectory to KeyFrameTrajectory_allmaps.txt ...
