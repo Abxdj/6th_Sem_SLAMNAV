@@ -1,0 +1,110 @@
+{
+ "run": "XJ_smoke_noviewer_resnet18",
+ "meta": {
+  "mode": "resnet18",
+  "rate": null,
+  "start": null,
+  "duration": null,
+  "yaml": "/work/ORB_SLAM3/Examples/Monocular/EuRoC.yaml",
+  "relay": null,
+  "mono_exit": "0"
+ },
+ "counts_log": {
+  "new_map": 2,
+  "merge": 1,
+  "loop_detected": 0,
+  "fail_track_local_map": 0,
+  "injected": 25,
+  "abort_near": 255,
+  "sophus_crash": 0,
+  "final_stats_printed": 1
+ },
+ "kfs_per_map": [
+  322,
+  289
+ ],
+ "kf_total": 611,
+ "mono_image_delivered": 5276,
+ "mono_image_dropped": 29,
+ "mono_drop_pct": 0.55,
+ "counts_events": {
+  "new_map": 2,
+  "merge": 1,
+  "loop_detected": 0,
+  "correction": 0,
+  "injected": 25,
+  "abort_near": 255,
+  "proposal": 0,
+  "sophus_crash": 0,
+  "lost": 0,
+  "reset_map": 0
+ },
+ "traj_kfs_final_map": 473,
+ "prop_src": "final",
+ "prop": {
+  "abort_near": 7,
+  "abort_near_dbow2": 248,
+  "accepted_merge": 1,
+  "geom_pass_best": 1,
+  "n_dbow2_stage0": 248,
+  "n_dbow2_stage1": 60,
+  "n_dbow2_stage2": 724,
+  "n_detect_calls": 610,
+  "n_ext_stage0": 7,
+  "n_ext_stage2": 14,
+  "n_ext_stage3": 3,
+  "n_ext_stage4": 1,
+  "received": 25,
+  "sim3_fail": 17,
+  "to_loop_list": 8,
+  "to_merge_list": 17,
+  "us_dbow2_stage0": 7013,
+  "us_dbow2_stage1": 241269,
+  "us_dbow2_stage2": 3712455,
+  "us_detect_total": 5397101,
+  "us_ext_stage0": 235,
+  "us_ext_stage2": 68793,
+  "us_ext_stage3": 35358,
+  "us_ext_stage4": 22091,
+  "queued": 0,
+  "pending_loop": 0,
+  "pending_merge": 0
+ },
+ "accepted": [
+  {
+   "list": "merge",
+   "src": "ext",
+   "ext_cand": "163",
+   "matchedKF": "163",
+   "curKF": "411",
+   "t": "1403638549.5778294"
+  }
+ ],
+ "session_events": [
+  "[SESSION] ChangeDataset requested"
+ ],
+ "session_bounds": [
+  [
+   1403636858.651666,
+   1403637010.601666
+  ],
+  [
+   1403638518.077829,
+   1403638631.677829
+  ]
+ ],
+ "live_maps": [
+  {
+   "map_id": 1,
+   "kfs": 473,
+   "t0": 1403636858.65,
+   "t1": 1403638631.08,
+   "kfs_per_session": [
+    241,
+    232
+   ],
+   "ate_sim3_m": 0.0767,
+   "ate_n": 466
+  }
+ ]
+}

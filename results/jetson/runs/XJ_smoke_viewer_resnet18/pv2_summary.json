@@ -1,0 +1,115 @@
+{
+ "run": "XJ_smoke_viewer_resnet18",
+ "meta": {
+  "mode": "resnet18",
+  "rate": null,
+  "start": null,
+  "duration": null,
+  "yaml": "/work/ORB_SLAM3/Examples/Monocular/EuRoC.yaml",
+  "relay": null,
+  "mono_exit": "0"
+ },
+ "counts_log": {
+  "new_map": 2,
+  "merge": 1,
+  "loop_detected": 0,
+  "fail_track_local_map": 1,
+  "injected": 22,
+  "abort_near": 239,
+  "sophus_crash": 0,
+  "final_stats_printed": 1
+ },
+ "kfs_per_map": [
+  318,
+  303
+ ],
+ "kf_total": 621,
+ "mono_image_delivered": 5253,
+ "mono_image_dropped": 34,
+ "mono_drop_pct": 0.64,
+ "counts_events": {
+  "new_map": 2,
+  "merge": 1,
+  "loop_detected": 0,
+  "correction": 0,
+  "injected": 22,
+  "abort_near": 239,
+  "proposal": 0,
+  "sophus_crash": 0,
+  "lost": 3,
+  "reset_map": 0
+ },
+ "traj_kfs_final_map": 471,
+ "prop_src": "final",
+ "prop": {
+  "abort_near": 6,
+  "abort_near_dbow2": 233,
+  "accepted_merge": 1,
+  "bow_fail": 2,
+  "geom_pass_best": 1,
+  "n_dbow2_stage0": 233,
+  "n_dbow2_stage1": 53,
+  "n_dbow2_stage2": 674,
+  "n_detect_calls": 620,
+  "n_ext_stage0": 6,
+  "n_ext_stage1": 2,
+  "n_ext_stage2": 8,
+  "n_ext_stage3": 5,
+  "n_ext_stage4": 1,
+  "received": 22,
+  "redirect_hops": 9,
+  "redirected": 7,
+  "sim3_fail": 13,
+  "to_loop_list": 8,
+  "to_merge_list": 14,
+  "us_dbow2_stage0": 5127,
+  "us_dbow2_stage1": 210457,
+  "us_dbow2_stage2": 3612092,
+  "us_detect_total": 5385737,
+  "us_ext_stage0": 296,
+  "us_ext_stage1": 5160,
+  "us_ext_stage2": 42606,
+  "us_ext_stage3": 67302,
+  "us_ext_stage4": 29730,
+  "queued": 0,
+  "pending_loop": 0,
+  "pending_merge": 0
+ },
+ "accepted": [
+  {
+   "list": "merge",
+   "src": "ext",
+   "ext_cand": "166",
+   "matchedKF": "166",
+   "curKF": "426",
+   "t": "1403638550.0778294"
+  }
+ ],
+ "session_events": [
+  "[SESSION] ChangeDataset requested"
+ ],
+ "session_bounds": [
+  [
+   1403636858.651666,
+   1403637010.601666
+  ],
+  [
+   1403638518.077829,
+   1403638631.677829
+  ]
+ ],
+ "live_maps": [
+  {
+   "map_id": 1,
+   "kfs": 471,
+   "t0": 1403636858.65,
+   "t1": 1403638630.83,
+   "kfs_per_session": [
+    241,
+    230
+   ],
+   "ate_sim3_m": 0.073,
+   "ate_n": 464
+  }
+ ]
+}
