@@ -4,6 +4,12 @@
 
 Setup files are copied into `results/jetson/setup/` (originals live outside the repo in `~/slamnav/`).
 
+## Board 2 build-environment fixes at the ROS step (J2, 2026-11-13): build-only, no source changes beyond the patch
+`git diff 4452a3c` md5 stays `fa344910684d6125bf7c3366541f09ae`; no `.cc`/`.h` file is edited. Details, mtimes and md5s in `BOARD2.md`.
+1. **`ros-noetic-tf` added to the image** (one apt layer; Dockerfile md5 `4b7ffaf1…`). The ROS example `manifest.xml` (and the Mono_noviewer one) lists `tf`; ros-base lacks it. Same release as the laptop (1.13.4-1focal.20250520). `ros_mono.cc` does not use tf.
+2. **Sophus headers installed to `/usr/local/include/sophus`** (`make install` in `Thirdparty/Sophus/build`, in `build_orbslam.sh`, md5 `e06ab3cd…`). Mirrors the laptop, whose `/usr/local/include/sophus` is byte-identical to `Thirdparty/Sophus/sophus`. Needed because the example CMakeLists has no Sophus include dir. Container-local: re-run `build_orbslam.sh` after recreating the container.
+3. **Mono_noviewer include path:** its `CMakeLists.txt` (md5 `c47e7d89…`) also lists `/work/ORB_SLAM3/Examples_old/ROS/ORB_SLAM3`, so the unchanged `#include "../../../include/System.h"` resolves as in the original package. `ros_mono_noviewer.cc` still differs from `ros_mono.cc` by the one viewer-flag line.
+
 ## Platform split
 - **Container `slamnav`** (image `slamnav-noetic`, `FROM ros:noetic-ros-base`, Ubuntu 20.04, CPU only), `--net=host`, `-v ~/slamnav:/work`, `-v /tmp/.X11-unix:/tmp/.X11-unix`, `DISPLAY=:1`, `ROS_IP=127.0.0.1`, `ROS_MASTER_URI=http://127.0.0.1:11311`. Runs ORB-SLAM3 (Mono / Mono_noviewer), roscore, publisher, `clahe_node.py`, `kf_logger.py`, `monitor.py` (D2).
 - **Host venv `~/ros1py`** (Ubuntu 22.04, JetPack 6): the descriptor node only, CUDA PyTorch.
@@ -34,7 +40,7 @@ Setup files are copied into `results/jetson/setup/` (originals live outside the 
 ## Mono_noviewer (owner decision: J7 timing runs use viewer off) — DEVIATION from laptop setup
 - Separate rosbuild package `~/slamnav/mono_noviewer/ORB_SLAM3_noviewer/` (copied to `setup/mono_noviewer/`); the patched tree is untouched.
 - `src/ros_mono_noviewer.cc` (md5 `3dc7a081b9fed844dba96c43d458a414`) vs `ros_mono.cc` (md5 `3829417b26a9d7b59f4df7f3422c9f5e`): one line, `ORB_SLAM3::System::MONOCULAR,true` → `false` (diff in `setup/mono_noviewer/ros_mono_noviewer.diff`).
-- `CMakeLists.txt` (md5 `24c2861a…`): copy of the example's, `${PROJECT_SOURCE_DIR}/../../../` → `/work/ORB_SLAM3/`, only target `Mono_noviewer`. `manifest.xml`: description renamed only.
+- `CMakeLists.txt` (board 1 md5 `24c2861a…`; board 2 md5 `c47e7d89…` after fix 3 above): copy of the example's, `${PROJECT_SOURCE_DIR}/../../../` → `/work/ORB_SLAM3/`, only target `Mono_noviewer`. `manifest.xml`: description renamed only.
 
 ## Display
 - Real X display is **`:1`** (not `:0`). `xhost +local:` run as arjuna (no sudo).
