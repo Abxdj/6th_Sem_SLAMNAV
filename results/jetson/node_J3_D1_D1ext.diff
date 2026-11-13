@@ -1,0 +1,70 @@
+diff --git a/ros_nodes/loop_closure_node.py b/ros_nodes/loop_closure_node_jetson.py
+index 4f08ad6..981f058 100644
+--- a/ros_nodes/loop_closure_node.py
++++ b/ros_nodes/loop_closure_node_jetson.py
+@@ -23,7 +23,6 @@ import rospy
+ import numpy as np
+ from sensor_msgs.msg import Image
+ from std_msgs.msg import Int32MultiArray, Float64MultiArray
+-from cv_bridge import CvBridge
+ import torch
+ import torchvision.models as models
+ import torchvision.transforms as transforms
+@@ -48,7 +47,6 @@ transform = transforms.Compose([
+     transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
+ ])
+ 
+-bridge = CvBridge()
+ buf_lock = threading.Lock()
+ frame_buf = collections.deque()      # (stamp_s, image), oldest first
+ BUF_SPAN_S = 2.0
+@@ -61,18 +59,33 @@ score_history = []
+ counts = collections.Counter()
+ 
+ 
++desc_split = [0.0, 0.0, 0.0]   # D1 ext (timing only): last call's preprocessing / copy to GPU / forward ms
++
++
++def _sync():
++    if cuda:
++        torch.cuda.synchronize()
++
++
+ def extract_descriptor(frame_grey):
++    _sync(); t0 = time.perf_counter()
+     frame_rgb = cv2.cvtColor(frame_grey, cv2.COLOR_GRAY2RGB)
+     tensor = transform(frame_rgb).unsqueeze(0)
++    _sync(); t1 = time.perf_counter()
+     if cuda:
+         tensor = tensor.cuda()
++    _sync(); t2 = time.perf_counter()
+     with torch.no_grad():
+         desc = model(tensor).squeeze()
+-    return F.normalize(desc, dim=0)
++    out = F.normalize(desc, dim=0)
++    _sync(); t3 = time.perf_counter()
++    desc_split[:] = [(t1 - t0) * 1e3, (t2 - t1) * 1e3, (t3 - t2) * 1e3]
++    return out
+ 
+ 
+ def image_callback(msg):
+-    img = bridge.imgmsg_to_cv2(msg, desired_encoding='mono8')
++    assert msg.encoding == 'mono8', f"unexpected encoding {msg.encoding}"
++    img = np.frombuffer(msg.data, np.uint8).reshape(msg.height, msg.step)[:, :msg.width]
+     t = msg.header.stamp.to_sec()
+     with buf_lock:
+         frame_buf.append((t, img))
+@@ -113,7 +126,13 @@ def keyframe_callback(msg):
+         rospy.logwarn(f"KF {kf_id} | NO_FRAME for stamp {kf_t:.6f} (buffer miss #{counts['no_frame']})")
+         return
+ 
++    if cuda:
++        torch.cuda.synchronize()
++    t_desc0 = time.perf_counter()
+     desc = extract_descriptor(img)
++    if cuda:
++        torch.cuda.synchronize()
++    rospy.loginfo(f"[DESC-T] kf={kf_id} ms={(time.perf_counter() - t_desc0) * 1e3:.3f} pre={desc_split[0]:.3f} h2d={desc_split[1]:.3f} fwd={desc_split[2]:.3f}")
+     best_score, best_id, best_t = -1.0, -1, 0.0
+     if db_mat is not None and MODE in ('xmap', 'both'):
+         xmap_propose(kf_id, kf_t, kf_map, desc)
