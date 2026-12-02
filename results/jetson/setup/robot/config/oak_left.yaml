@@ -1,0 +1,23 @@
+# depthai_ros_driver 2.12.2: left mono camera only (CAM_B, OV7251), 640x480 @ 30 fps; RGB, right, depth, IMU, IR off.
+# Parameter names/values from the installed package (libdepthai_ros_driver*.so strings, config/*.yaml examples) and the
+# driver's own warnings in test 1: i_disable_node needs i_simulate_from_topic, so RGB/right are turned off with
+# i_publish_topic: false; the OV7251 resolution value is "480P". camera.i_pipeline_dump lists the device-side streams.
+# IMU: camera.i_enable_imu is accepted but the IMU stream is controlled by pipeline_gen.i_enable_imu (test 2: 250 Hz IMU
+# with only camera.i_enable_imu false; ros2 param get showed pipeline_gen.i_enable_imu = True).
+/oak:
+  ros__parameters:
+    pipeline_gen:
+      i_enable_imu: false
+    camera:
+      i_pipeline_type: CamArray
+      i_enable_imu: false
+      i_enable_ir: false
+      i_pipeline_dump: true
+    rgb:
+      i_publish_topic: false
+    right:
+      i_publish_topic: false
+    left:
+      i_resolution: "480P"
+      i_fps: 30.0
+      i_publish_topic: true
