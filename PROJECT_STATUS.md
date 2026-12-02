@@ -1,61 +1,104 @@
-# SLAM project status (30 Oct 2026)
+# SLAM project status (13 Nov 2026)
 
-**Repo:** github.com/Abxdj/6th_Sem_SLAMNAV, branch `proposal-v2`.
-- Part E results are committed locally. **Push them first** (`git push`). If git asks for a password, use the token, not the GitHub password; it's cached for a day.
+**Repo:** github.com/Abxdj/6th_Sem_SLAMNAV.
+- `master` and `proposal-v2` are at `f368598`.
+- **`jetson`** holds all the Jetson work, latest `f6c27f4` (J7 + REPORT_JETSON). It's fetched to the laptop; push it if Claude Code hasn't (`git push origin jetson`).
 
-**Code state:**
-- ORB-SLAM3 build `9aad4f8`, exported as `orb_slam3_patches/proposal_v2.patch`. Never push `~/ORB_SLAM3`.
-- Pre-registration lives in `results/proposal_v2/PREREG.md`. Reports: `REPORT_XMAP.md` (B), `REPORT_XMAP2.md` (C), `REPORT_XMAPE.md` (E).
+**Desktop experimental phase: CLOSED.** 240 pre-registered runs (Parts B–F). Do not add runs.
 
-## Pre-registered results
+| Part | Pair | Control | Load-only | Injection | Test |
+|---|---|---|---|---|---|
+| B | MH_02→MH_04 | 4/10 | 2/10 | 9/10 | p = 0.057 |
+| C | 2 high-overlap pairs | 18/20 | 19/20 | 20/20 | null (ceiling) |
+| E | 3 low-overlap pairs | 0/30 | 0/30 | 15/30 | CMH p = 7.7e-7; MH0105 verification-limited |
+| D | V1_01→V1_03 | 7/10 | 6/10 | 10/10 | confounded by fragments |
+| F | V1_01→V1_03 replication | 3/10 | 3/10 | 7/10 | p = 0.18, prediction held |
 
-Fixed settings throughout: τ = 0.8768 (calibrated on MH_01→MH_03); 10 runs per arm.
+## Jetson edge check: DONE on board 2 (descriptive, n = 3 per arm)
 
-| Part | Pair | Overlap | Control | Load-only | Injection | Bottleneck |
-|---|---|---|---|---|---|---|
-| B | MH_02→MH_04 | 0.127 | 4/10 | 2/10 | 9/10 (8 ours) | proposal (Fisher p=0.057) |
-| C | MH_03→MH_05 | 0.554 | 8/10 | 9/10 | 10/10 | none: DBoW2 suffices (CMH p=0.146) |
-| C | MH_04→MH_02 | 0.352 | 10/10 | 10/10 | 10/10 | none |
-| E | MH_02→MH_05 | 0.140 | 0/10 | 0/10 | 10/10 (9 ours) | proposal |
-| E | MH_01→MH_04 | 0.145 | 0/10 | 0/10 | 5/10 (5 ours) | proposal |
-| E | MH_01→MH_05 | 0.166 | 0/10 | 0/10 | 0/10 | **verification**: 355/672 of our proposals pointed at the right place, all rejected by geometry |
+**Board 2:** the robot's Orin Nano Super 8 GB, at `arjuna@<hotspot IP>` (10.172.73.38 on 13 Nov).
+- Same JetPack 6 as board 1. Board 1 was returned.
+- `arjuna` was added to the `docker` group, and Anish's SSH key is on the account. **Tell the admin.**
 
-**Part E primary test:** CMH p = 7.7e-7 (exact 1.8e-7). **The pre-registered prediction fails overall,** because MH_01→MH_05 shows no effect.
+**Setup:** a Noetic container with ORB-SLAM3 (OpenCV 4.4 built from source, matching the laptop) and the host ResNet18 node (CUDA torch 2.11, cuDSS 0.7.1.4). It's all reproducible from `setup/` on branch `jetson`.
 
-**Caveats:**
-- All low-overlap pairs revisit the **same place** (~25 s into session 2).
-- **No independent pair yet.** Part D (V1_01→V1_03) is pending its download (42/48 chunks).
-- **Merges sometimes hurt accuracy.** In 4/15 merged injection runs in Part E, session-2 ATE was 0.25–0.52 m (vs about 0.06 m). Learned merges join keyframes 1.4–2.0 m apart.
-- **Safety:** thousands of wrong proposals, and no wrong merges. One DBoW2 merge sat at 2.005 m and was reported as outside the check.
-- **Cost:** about +0.2–0.6 ms per keyframe of verification time.
+**J4 descriptor equality: PASS** on both boards. Lowest cosine 0.99999946 across the whole chain (laptop CLAHE + node vs Jetson CLAHE + node). τ = 0.8768 carries over.
 
-**Other findings:**
-- KITTI live matches standalone ORB-SLAM3 (Gate A).
-- Single-session and easy multi-session pairs: DBoW2 saturates.
-- Offline Gate B: learned descriptors beat DBoW2; ResNet18, EfficientNet and DINO are tied.
-- Methodological lessons: keyframe culling drops external proposals; a load-matched control is needed; thresholds don't transfer across sessions; single runs are meaningless.
+**J7 (MH_02→MH_05, Mono_noviewer, clocks locked, fan at max, clean board):**
 
-## Next session
+| | Control | Injection |
+|---|---|---|
+| Cross-session merges | 0/3 | 3/3 (2 ours, 1 DBoW2) |
+| Within 2 m / 45° | — | 2/3. **Our r1 merge: 2.3 m / 2.6°, OUTSIDE the criterion** |
+| Tracking CPU ms/frame, median / p95 | 27.4 / ~39 | 27.5 / ~40 (budget 50 ms at 20 Hz) |
+| Descriptor ms/KF, median / p95 | — | 13.2 / 14.5 (pre 4.9 + copy 0.3 + forward 7.8) |
+| Drop % | 0.53–0.60 | 0.53–0.58 (laptop ≤ 0.02) |
+| Peak RAM / GPU | 3.9 GB / ≤ 24% | 4.9 GB / 33–35% |
+| Power / max temperature | 8.6 W / 49.6 °C | 8.8 W / 49.6 °C |
 
-**1.** `git push` the Part E results.
+**Verdict:** real-time feasible, and merge behaviour matches the desktop (control 0/10, injection 10/10 there).
 
-**2.** Send to Claude Code (`claude --continue` inside `tmux new -s diag`):
-> Pushed. Two offline analyses, labelled post hoc in `results/proposal_v2/POSTHOC_E.md`; don't change any pre-registered report:
-> 1. MH_01→MH_05 verification failure: at which stage did our ground-truth-correct proposals fail (BoW / Sim3 inliers / guided matching), and what were their distance and angle vs the passing merges on MH_02→MH_05 and MH_01→MH_04?
-> 2. Merged-run accuracy: 4 degraded vs 11 good injection runs. Compare the merge pair's distance and angle, Sim3 inliers, and whether the error comes right after the merge or from later drift.
-> 3. Part D: when V1_03 completes, assemble and check it, run the overlap check, and write Part D frozen as in Part C; then stop for me to push. If it isn't complete by 6 Nov, record that in PREREG and drop Part D.
+**Deviations from the brief:**
+- tracking is a CPU-time proxy, so the real-time claim rests on the drop rate;
+- the timing runs used no viewer (the viewer costs about 0.4 of a core: CPU rendering in the container);
+- the timing calls synchronize the GPU;
+- OpenCV on ARM uses NEON where x86 uses IPP;
+- CLAHE differs by ±1 px between ARM and x86, but its effect on the descriptors was measured as negligible.
 
-**3.** Bring `POSTHOC_E.md` back to the chat. Then: the README rewrite, a reproducibility pass, and the paper outline.
+**Handling the r1 merge:**
+- **Keep the pre-registered verdict** (outside the criterion).
+- **Next session:** a post hoc POSTHOC_JETSON.md, assessing the merged map's alignment against GT for r1 and the two good merges, in the style of POSTHOC_E.
+- **The paper's safety claim must be reworded:** "no merge outside the criterion in 240 desktop runs; on the Jetson, 1 of 2 proposer merges was 2.3 m away (just outside the 2 m threshold, n = 3)", plus the post hoc result.
+
+**Board state:** the `slamnav` container is idle. **Clocks are locked and the fan is at max until a reboot**, so tell the admin. HANDOFF.md has the cleanup steps.
+
+## Robot recording (next; waiting for the admin's permission)
+
+**The robot:**
+- OAK-D Lite: left OV7251 **global-shutter mono 640×480** (CAM_B), on USB 2. The factory calibration is a 14-coefficient rational model, so undistort offline (fx ≈ fy ≈ 454, cx 330.6, cy 223.7).
+- RPLidar C1 on `/dev/ttyUSB0`.
+- Their stack is `~/arjuna_ws`: `ros2 launch arjuna_slam slam_mapping.launch.py` runs the motors over I2C, odometry + EKF, the LiDAR, slam_toolbox and RViz.
+- Teleop: `ros2 run arjuna_controller teleop_node` (`+`/`-` speed, `e` estop). Emergency stop: `/estop`. The motors stop after 0.5 s without `/cmd_vel`.
+- No Nav2 config, so **drive both sessions by hand over SSH.**
+
+**Plan:**
+1. Session 1: mapping. **Save the slam_toolbox map.**
+2. Session 2: slam_toolbox in **localization mode on map 1**, on an overlapping route with some stretches driven in reverse.
+3. Record: left mono + camera info, `/scan`, odometry, `/tf`, `/tf_static`.
+4. Offline: convert to ROS 1 (`rosbags`), undistort, write the ORB-SLAM3 config, replay control vs injection, and check merge correctness against the LiDAR reference.
+
+**Descriptive.** About 2–3 days. It's the KSCST deliverable (O2) and a figure for the paper.
+
+**Ask the admin:** permission to run their stack, drive the robot and record, and when the robot is free.
+
+## KSCST SPP (deadline 30 Nov, 5 PM; the guide submits)
+
+Notes doc complete. Anish is writing the final text in his own words.
+
+**Open items:**
+- theme;
+- SPP coordinator;
+- facilities;
+- prices;
+- signatures;
+- the ₹1,180 fee;
+- the declaration clause.
+
+**Update O1 (edge deployment):** frame it as checking the method on edge hardware (cite Jetson-ORB-SLAM3), and use the J7 numbers as preliminary results.
 
 ## Paper
 
-- **Title:** "Proposal or Verification? Learned Place Recognition in ORB-SLAM3 Multi-Session Mapping".
-- **Story:** three regimes:
-  - no bottleneck (DBoW2 suffices);
-  - proposal-limited (learned proposals rescue the merge);
-  - verification-limited (correct proposals, rejected by geometry).
-- **Venues:**
-  - IROS 2027 main track (deadline **1 Mar 2027**, Florence);
-  - ICRA 2027 workshops (accepted workshops announced 31 Jan 2027; paper deadlines likely Feb–Apr; Seoul, 24–28 May);
-  - arXiv in mid-Feb.
-- **Plan:** draft in Dec, guide review in Jan.
+**Schedule:** Sections III–V in November → full draft 20 Dec → guide review in January → **IROS, 1 Mar 2027**.
+
+**Add:**
+- a Jetson paragraph and table (J7, descriptive);
+- the reworded safety claim;
+- related work: Cioffi & Scaramuzza 2026, Jetson-ORB-SLAM3, SuperPoint-SLAM3, AnyLoc in DPV-SLAM.
+
+**Still to do:** figure scripts (Fig. 2, Fig. 3, Table II).
+
+## Resume
+
+1. Laptop: `cd ~/mono-slam-cnn-loop-closure && claude`. Then: "Continue from results/jetson/HANDOFF.md", plus the POSTHOC_JETSON request.
+2. The hotspot IP may change, so give Claude Code the current one.
+3. Get the admin's answer on recording with the robot.

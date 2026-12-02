@@ -1,0 +1,50 @@
+{
+ "run": "diag_smoke_drop2_none",
+ "meta": {
+  "mode": "none",
+  "rate": "0.5",
+  "start": "560",
+  "duration": "30",
+  "yaml": "/home/anish/mono-slam-cnn-loop-closure/tools/diag/configs/fast5_1_fps33.yaml",
+  "relay": "1 2",
+  "mono_exit": "139"
+ },
+ "counts_log": {
+  "new_map": 1,
+  "merge": 0,
+  "loop_detected": 0,
+  "fail_track_local_map": 0,
+  "injected": 0,
+  "abort_near": 0,
+  "sophus_crash": 0,
+  "final_stats_printed": 1
+ },
+ "kfs_per_map": [
+  249
+ ],
+ "kf_total": 247,
+ "mono_image_delivered": 948,
+ "mono_image_dropped": 4,
+ "mono_drop_pct": 0.42,
+ "cpu_mean": {
+  "gpu_util_mean": 27.9,
+  "Mono": 110.4,
+  "load": 0.0,
+  "relay": 1.1,
+  "rosbag_play": 32.7
+ },
+ "gpu_mem_max_mb": 418.0,
+ "counts_events": {
+  "new_map": 1,
+  "merge": 0,
+  "loop_detected": 0,
+  "correction": 0,
+  "injected": 0,
+  "abort_near": 0,
+  "proposal": 0,
+  "sophus_crash": 0,
+  "lost": 0,
+  "reset_map": 0
+ },
+ "traj_kfs_final_map": 27
+}
