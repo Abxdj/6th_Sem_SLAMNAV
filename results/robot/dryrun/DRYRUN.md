@@ -36,3 +36,6 @@ Bags on the laptop at `~/robot_bags/dry_s1`, `dry_s2` (265 / 264 MB, not in git)
 - `dry_s1_frame.png`: 640×480 mono8, mean 139. It shows no sharp edges at all: washed-out bright blobs at the top, a smooth grey gradient, heavy speckle noise.
 - This is not what a working OV7251 sees indoors. It suggests something diffuse in front of the lens (a protective film or cap, a smudge) or a surface very close to the camera.
 - The stream itself is fine (rate, size, timestamps). The optical path needs checking before any recording.
+
+## Camera image after the lens check (2026-12-02)
+`lens2_frame.png` (after Anish checked the lens): sharp, well exposed, mean 135. It shows a meeting room (whiteboard, TV, table with wood grain, chair) with crisp, straight edges. **The optical problem is resolved.** Note for route choice: much of this view is blank wall and whiteboard, so textured areas are preferred (protocol §8).
