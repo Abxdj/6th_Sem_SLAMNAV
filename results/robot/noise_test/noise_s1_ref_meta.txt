@@ -1,0 +1,43 @@
+pair=noise
+session=s1
+part=ref
+start=2026-12-02T11:06:38+05:30
+start_epoch=1796189798.306049952
+slam_toolbox mode:mapping
+enable_interactive_mode:true
+slam_config=/home/arjuna/slamnav/robot/config/slam_mapping.yaml md5=0288f80a7a8cf26fb153859664ceb70f
+topics=/scan /odom /odometry/filtered /tf /tf_static /map /map_metadata /pose
+free_disk_start=63G
+temps_start_mC: cpu-thermal=50593 gpu-thermal=51000 cv0-thermal= cv1-thermal= cv2-thermal= soc0-thermal=49625 soc1-thermal=49875 soc2-thermal=49062 tj-thermal=50781 
+oak_config_md5=67c0a361741ccf4d742bf0cc0f940a0b
+robot_config_md5=0288f80a7a8cf26fb153859664ceb70f
+--- ros2 topic hz (6 s each, during recording)
+/map average rate: 1.001
+/scan average rate: 10.017
+/odom average rate: 40.482
+/odometry/filtered average rate: 19.904
+/tf average rate: 88.707
+/tf_static no messages in 6 s
+/pose no messages in 6 s
+/map_metadata no messages in 6 s
+end=2026-12-02T11:37:02+05:30
+free_disk_end=62G
+temps_end_mC: cpu-thermal=51812 gpu-thermal=52468 cv0-thermal= cv1-thermal= cv2-thermal= soc0-thermal=50968 soc1-thermal=51437 soc2-thermal=50437 tj-thermal=52625 
+--- ros2 bag info
+
+Files:             noise_s1_ref_0.db3
+Bag size:          292.0 MiB
+Storage id:        sqlite3
+Duration:          1823.167307400s
+Start:             Dec  2 2026 11:06:39.079286106 (1796189799.079286106)
+End:               Dec  2 2026 11:37:02.246593506 (1796191622.246593506)
+Messages:          313136
+Topic information: Topic: /odom | Type: nav_msgs/msg/Odometry | Count: 63565 | Serialization Format: cdr
+                   Topic: /map_metadata | Type: nav_msgs/msg/MapMetaData | Count: 1823 | Serialization Format: cdr
+                   Topic: /pose | Type: geometry_msgs/msg/PoseWithCovarianceStamped | Count: 75 | Serialization Format: cdr
+                   Topic: /map | Type: nav_msgs/msg/OccupancyGrid | Count: 1823 | Serialization Format: cdr
+                   Topic: /odometry/filtered | Type: nav_msgs/msg/Odometry | Count: 36464 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 3 | Serialization Format: cdr
+                   Topic: /scan | Type: sensor_msgs/msg/LaserScan | Count: 18242 | Serialization Format: cdr
+                   Topic: /tf | Type: tf2_msgs/msg/TFMessage | Count: 191141 | Serialization Format: cdr
+
