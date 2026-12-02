@@ -20,3 +20,5 @@
 - **slam_toolbox** is seeded by this odometry with a ±0.25 m correlation window (`correlation_search_space_dimension: 0.5`). It cannot absorb the jumps: its `map → odom` correction stepped by up to 1.79 m / 21° at once, and its path is jagged.
 - After two loops, odometry said 4.4 m and −30° from the start; slam_toolbox's result was 2.6 m and −35° off.
 - The odometry comes from `arjuna_odometry/odometry_node` (ticks on `/FL_ticks`, `/FR_ticks` from `motor_driver` over I2C). **Fixing it means editing `~/arjuna_ws`: stop-and-report per the brief.**
+
+**Owner note (2026-12-02):** Anish lifted and carried the robot partway through a loop earlier in this test. That contaminates loops 1–2 (wheel odometry and slam_toolbox both assume ground contact). It does not explain the physically impossible velocity and turn-rate spikes, which are diagnosed separately (`ODOM_DIAG.md`).
