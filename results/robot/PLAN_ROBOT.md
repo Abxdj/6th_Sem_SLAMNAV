@@ -65,7 +65,7 @@
 - **Camera → LiDAR-centre offset:** **pending Anish's ruler measurement** (forward, left, up in cm, and yaw). It will be added here by amendment before R2.
 
 ## 8. Recording (R1.6, R2)
-- `~/slamnav/robot/record.sh <pair> <s1|s2> [seconds]` (copy in `setup/robot/`) records a ROS 2 bag of:
+- *(Superseded by §12.1: two bags per session, ref and cam.)* `~/slamnav/robot/record.sh <pair> <s1|s2> [seconds]` (copy in `setup/robot/`) records a ROS 2 bag of:
   - `/oak/left/image_raw`, `/oak/left/camera_info`;
   - `/scan`;
   - `/odom`, `/odometry/filtered`;
@@ -109,3 +109,25 @@
    - **Reference noise ≈ spread of `map → laser` at the returns** (it includes about 1 cm of placement error, so it is an upper bound).
    - If it is above about 0.05 m, a looser secondary limit is proposed and committed here before recording.
 3. **Camera image looks wrong** (`dryrun/dry_s1_frame.png`): no sharp edges anywhere. The optical path (lens film or cap, smudge, obstruction) must be checked and a new frame confirmed before any recording.
+
+## 12. Amendments (owner, 2026-12-02, committed before any real recording)
+### 12.1 Session-2 camera start (separate bags)
+- Each session is recorded as **two bags** (`record.sh <pair> <s1|s2> <ref|cam>`, which replaces the single bag in §8):
+  - **ref:** `/scan`, `/odom`, `/odometry/filtered`, `/tf`, `/tf_static`, `/map`, `/map_metadata`, `/pose`;
+  - **cam:** `/oak/left/image_raw`, `/oak/left/camera_info`.
+- **Session 1:** ref and cam start together at session 1's start mark.
+- **Session 2:**
+  - the **ref bag starts at session 1's start mark** (localization `map_start_pose [0, 0, 0]`, §11);
+  - Anish then drives to session 2's own start;
+  - the **cam bag starts only there**, so session 2's first images are not the same view as session 1's start.
+- The **camera start time** (ISO and epoch) is written to the cam meta and appended to the session's ref meta (`camera_start=`). The replayed session-2 image sequence is the whole cam bag; no frames are cut afterwards. This replaces the "start marker, frames before it excluded" wording in §6.
+
+### 12.2 Planar reference: all reference comparisons in the plane
+- The LiDAR reference is 2D (x, y, yaw), at every image timestamp, transformed to the camera by the measured offset (§7). **Camera height h is a constant** from the measured offset.
+- **Primary (2 m / 45°):** distance between the matched keyframes' reference positions in **x–y**; angle = **|yaw difference|** wrapped to [0°, 180°]. The camera's yaw offset cancels in the difference.
+- **Secondary (≤ 0.044 m, 0–5 s after the merge):** the POSTHOC_E s1-anchored method with a **planar alignment**:
+  - Each keyframe's reference point is **(x, y, h)**. A Sim3 (Umeyama, the `umeyama_sim3` of `analyze_pv2.py`, as in POSTHOC_E) is fitted on the session-1 KFs of the spanning map against these points.
+  - The error of each session-2 KF is the **x–y component** of the residual. The secondary value is the RMSE of those x–y errors in the 0–5 s window after the merge KF.
+  - This is a planar variant of the frozen `posthoc_e.merge_profile`, which uses the full 3D residual. It will be a new, separately committed function that reuses the frozen `umeyama_sim3`, `assoc` and `kf_stamps`.
+  - Part E's 0.044 m was a 3D residual against motion capture; an x–y residual is ≤ the 3D one, so the limit is marginally more lenient here. Stated, not adjusted.
+- Own-fit numbers and the s1-anchored curve (reported descriptively, as in POSTHOC_E) use the same planar treatment.
