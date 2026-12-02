@@ -1,0 +1,46 @@
+pair=dry
+session=s2
+start=2026-12-02T10:48:43+05:30
+slam_toolbox_mode:localization
+enable_interactive_mode:true
+map_file=map_file_name: /home/arjuna/slamnav/robot/maps/dry_s1
+topics=/oak/left/image_raw /oak/left/camera_info /scan /odom /odometry/filtered /tf /tf_static /map /map_metadata /pose
+free_disk_start=63G
+temps_start_mC: cpu-thermal=50000 gpu-thermal=50500 cv0-thermal= cv1-thermal= cv2-thermal= soc0-thermal=48875 soc1-thermal=49218 soc2-thermal=48406 tj-thermal=50312 
+oak_config_md5=67c0a361741ccf4d742bf0cc0f940a0b
+slam_mapping_md5=0288f80a7a8cf26fb153859664ceb70f
+robot_config_md5=0288f80a7a8cf26fb153859664ceb70f
+--- ros2 topic hz (6 s each, during recording)
+/map average rate: 1.000
+/odom average rate: 39.918
+/tf_static no messages in 6 s
+/oak/left/camera_info average rate: 27.783
+/tf average rate: 76.221
+/map_metadata average rate: 1.000
+/scan average rate: 9.970
+/oak/left/image_raw average rate: 30.001
+/odometry/filtered average rate: 20.004
+/pose no messages in 6 s
+end=2026-12-02T10:49:14+05:30
+free_disk_end=63G
+temps_end_mC: cpu-thermal=49750 gpu-thermal=50437 cv0-thermal= cv1-thermal= cv2-thermal= soc0-thermal=48906 soc1-thermal=49468 soc2-thermal=48468 tj-thermal=50187 
+--- ros2 bag info
+
+Files:             dry_s2_0.db3
+Bag size:          263.8 MiB
+Storage id:        sqlite3
+Duration:          29.509512592s
+Start:             Dec  2 2026 10:48:44.616382332 (1796188724.616382332)
+End:               Dec  2 2026 10:49:14.125894924 (1796188754.125894924)
+Messages:          7126
+Topic information: Topic: /scan | Type: sensor_msgs/msg/LaserScan | Count: 275 | Serialization Format: cdr
+                   Topic: /odom | Type: nav_msgs/msg/Odometry | Count: 1176 | Serialization Format: cdr
+                   Topic: /oak/left/image_raw | Type: sensor_msgs/msg/Image | Count: 882 | Serialization Format: cdr
+                   Topic: /map | Type: nav_msgs/msg/OccupancyGrid | Count: 30 | Serialization Format: cdr
+                   Topic: /pose | Type: geometry_msgs/msg/PoseWithCovarianceStamped | Count: 0 | Serialization Format: cdr
+                   Topic: /map_metadata | Type: nav_msgs/msg/MapMetaData | Count: 30 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 3 | Serialization Format: cdr
+                   Topic: /oak/left/camera_info | Type: sensor_msgs/msg/CameraInfo | Count: 883 | Serialization Format: cdr
+                   Topic: /odometry/filtered | Type: nav_msgs/msg/Odometry | Count: 595 | Serialization Format: cdr
+                   Topic: /tf | Type: tf2_msgs/msg/TFMessage | Count: 3252 | Serialization Format: cdr
+

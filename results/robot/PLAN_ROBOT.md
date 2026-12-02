@@ -100,3 +100,12 @@
 - Nothing in the robot stack uses the CH340: the motors are on I2C and the LiDAR is the CP210x at `/dev/ttyUSB0`. So driving is not affected.
 - It adds CPU load and constant disk writes, and will likely make the R4 replays fail the clean-board check (load < 0.5).
 - **Stopping it needs sudo** (owner or admin), e.g. stop and disable `brltty` and its udev rule, or unplug the CH340 if it is unused.
+
+## 11. Amendments from the R1 dry run (2026-12-02, committed before any real recording)
+1. **Session-2 start pose.** slam_toolbox 2.6.10 localization refuses to load a map without a start pose and does not support `map_start_at_dock` in localization (`dryrun/DRYRUN.md`). The session-2 config therefore differs from the robot's in **three** lines: `mode: localization`, `map_file_name`, and **`map_start_pose: [0.0, 0.0, 0.0]`** (session 1's start pose). The §6 protocol is unchanged: session 2's LiDAR starts with the robot placed at session 1's start point and heading. **Session 1's start point must be marked on the floor (tape, with a heading mark).**
+2. **LiDAR reference noise.** The standing-still dry run gives exactly 0 mm, because slam_toolbox processes no scans without motion. It cannot decide the §4 noise rule. **Proposed motion repeatability test, before any real recording (needs Anish to drive, about 5 minutes):**
+   - Tape a mark with a heading line. Start mapping on it, drive a slow loop of about 5–10 m, and stop back on the mark.
+   - Repeat 3 times. Then serialize, restart in localization mode at the mark, and do the same 3 loops.
+   - **Reference noise ≈ spread of `map → laser` at the returns** (it includes about 1 cm of placement error, so it is an upper bound).
+   - If it is above about 0.05 m, a looser secondary limit is proposed and committed here before recording.
+3. **Camera image looks wrong** (`dryrun/dry_s1_frame.png`): no sharp edges anywhere. The optical path (lens film or cap, smudge, obstruction) must be checked and a new frame confirmed before any recording.
